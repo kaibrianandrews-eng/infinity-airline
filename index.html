@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity Airline</title>
+<meta name="claude:search" content="A just-for-fun website for a made-up airline called Infinity Airline. Visitors search flights, pick seats on a cabin map, enter passenger names and get boarding passes, then look up or cancel trips later; staff print the tickets. A staff screen runs flights, gates, check-in, fleet and crew, with a gate agent console that calls boarding groups, prints passes and scans their barcodes, a separate phone scanner screen that reads barcodes from camera photos, shared across devices, with sound effects and spoken boarding calls. It also shows the fleet of Boeing and Airbus jets drawn to scale in the airline's paint, with specs and paint jobs to try, a live departures board, cabin classes, the loyalty program and the brand kit, in ultramarine and coral. Like an airline homepage and booking engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1d3fd6;--deep:#0d1f7a;--coral:#ff6a3d;--sun:#ffd34d;--bg:light-dark(#ffffff,#0a0f2c);--ink:light-dark(#0b1230,#eef1ff);--soft:light-dark(#5a6386,#a9b1d6);--card:light-dark(#f2f5ff,#131a45);--line:light-dark(#d9e0f5,#28316c);--disp:'Unbounded',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:19px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 28px}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:44px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:inherit;border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="inf" viewBox="-30 -16 60 32"><path d="M0,0 C8,-13 25,-13 25,0 C25,13 8,13 0,0 C-8,-13 -25,-13 -25,0 C-25,13 -8,13 0,0 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <clipPath id="bodyclip"><path d="M70 150 C90 138 110 135 140 135 L800 135 C870 135 930 148 958 168 C935 186 880 194 800 194 L180 194 C130 194 95 180 70 150 Z"/></clipPath>
+    <symbol id="jet" viewBox="0 0 1000 260">
+      <path d="M95 142 L38 32 L92 32 L215 136 Z" style="fill:var(--l1,#1d3fd6)"/>
+      <use href="#inf" x="52" y="66" width="60" height="32" style="color:var(--l2,#ff6a3d)"/>
+      <path d="M90 152 L20 168 L40 176 L170 162 Z" style="fill:var(--l3,#c9d3f5)"/>
+      <path d="M70 150 C90 138 110 135 140 135 L800 135 C870 135 930 148 958 168 C935 186 880 194 800 194 L180 194 C130 194 95 180 70 150 Z" fill="#fff"/>
+      <g clip-path="url(#bodyclip)">
+        <path d="M40 176 C300 160 650 158 1000 170 L1000 220 L40 220 Z" style="fill:var(--l1,#1d3fd6)"/>
+        <path d="M40 172 C300 156 650 154 1000 166 L1000 171 C650 159 300 161 40 177 Z" style="fill:var(--l2,#ff6a3d)"/>
+      </g>
+      <circle class="blink" cx="40" cy="34" r="5" fill="#fff"/>
+      <circle class="blink r" cx="520" cy="133" r="4" fill="#ff2d2d"/>
+      <circle class="blink r" cx="540" cy="196" r="4" fill="#ff2d2d"/>
+      <g style="fill:var(--l4,#0d1f7a)">
+        <circle cx="232" cy="153" r="5"/><circle cx="252" cy="153" r="5"/><circle cx="272" cy="153" r="5"/><circle cx="292" cy="153" r="5"/><circle cx="312" cy="153" r="5"/><circle cx="332" cy="153" r="5"/><circle cx="352" cy="153" r="5"/><circle cx="372" cy="153" r="5"/><circle cx="392" cy="153" r="5"/><circle cx="412" cy="153" r="5"/><circle cx="432" cy="153" r="5"/><circle cx="452" cy="153" r="5"/><circle cx="472" cy="153" r="5"/><circle cx="492" cy="153" r="5"/><circle cx="512" cy="153" r="5"/><circle cx="532" cy="153" r="5"/><circle cx="552" cy="153" r="5"/><circle cx="572" cy="153" r="5"/><circle cx="592" cy="153" r="5"/><circle cx="612" cy="153" r="5"/><circle cx="632" cy="153" r="5"/><circle cx="652" cy="153" r="5"/><circle cx="672" cy="153" r="5"/><circle cx="692" cy="153" r="5"/><circle cx="712" cy="153" r="5"/><circle cx="732" cy="153" r="5"/><circle cx="752" cy="153" r="5"/><circle cx="772" cy="153" r="5"/>
+        <path d="M905 150 L935 156 L928 162 L900 160 Z"/>
+      </g>
+      <rect x="200" y="142" width="16" height="30" rx="3" fill="none" stroke="#c9d3f5" stroke-width="2"/>
+      <rect x="860" y="142" width="16" height="30" rx="3" fill="none" stroke="#c9d3f5" stroke-width="2"/>
+      <text x="420" y="188" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" letter-spacing="1">infinity</text>
+      <path d="M400 174 L560 172 L610 180 L480 236 L440 236 Z" style="fill:var(--l3,#c9d3f5)"/>
+      <rect x="455" y="196" width="120" height="36" rx="18" style="fill:var(--l1,#1d3fd6)"/>
+      <rect x="455" y="212" width="120" height="5" style="fill:var(--l2,#ff6a3d)"/>
+      <ellipse cx="573" cy="214" rx="6" ry="17" style="fill:var(--l4,#0d1f7a)"/>
+      <path d="M318 194 L318 222 M780 194 L780 222" stroke="#5a6386" stroke-width="4"/>
+      <circle cx="318" cy="226" r="7" fill="#222"/><circle cx="780" cy="226" r="7" fill="#222"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:19px;color:#fff;text-decoration:none}
+.logo svg{width:40px;height:22px;color:var(--coral)}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav .links a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500;font-size:15px}
+nav .links a:hover{background:#ffffff22}
+nav .links a.stafflink{background:var(--sun);color:#0b1230;font-weight:700}
+.snd{background:#ffffff22;color:#fff;border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w1,.snd[aria-pressed=false] .w2{display:none}
+.snd[aria-pressed=true] .w2{animation:bl 1.4s steps(1) infinite}
+@media(max-width:820px){nav .links{width:100%;margin:0 0 8px}}
+.hero{background:linear-gradient(180deg,var(--blue) 0%,var(--blue) 62%,#4a6cf0 100%);color:#fff;padding:clamp(40px,6vw,72px) 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,6.4vw,72px);max-width:13ch;margin:0}
+.hero p{font-size:18px;max-width:46ch;color:#dfe5ff;margin:16px 0 0}
+.sky{position:relative;margin-top:8px}
+.hero .cloud{position:absolute;left:0;background:#fff;border-radius:999px;opacity:.18;animation:drift linear infinite;pointer-events:none}
+.hero .cloud::before{content:"";position:absolute;background:inherit;border-radius:50%;width:45%;height:140%;left:18%;bottom:30%}
+@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-320px)}}
+.sun{position:absolute;right:8%;top:40px;width:clamp(90px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px #ffd34d22,0 0 0 40px #ffd34d12;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 26px #ffd34d26,0 0 0 56px #ffd34d10}}
+.flyer{position:relative;animation:float 5s ease-in-out infinite;cursor:pointer}
+.flyer.roll{animation:roll 1.2s ease-in-out}
+.flyer.go{animation:takeoff 1s ease-in forwards}
+.sky .pl{display:block;width:min(1100px,115%);margin-left:auto;height:auto;filter:drop-shadow(0 24px 18px #0d1f7a55)}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes roll{40%{transform:translateY(-60px) rotateX(180deg)}100%{transform:none}}
+@keyframes takeoff{to{transform:translate(70%,-80%) rotate(-14deg) scale(.6);opacity:0}}
+.trail{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffffffb0);animation:streak 1.4s linear infinite}
+@keyframes streak{from{transform:translateX(0);opacity:0}30%{opacity:1}to{transform:translateX(-260px);opacity:0}}
+.blink{animation:bl 1.4s steps(1) infinite}.blink.r{animation-delay:.7s}
+@keyframes bl{50%{opacity:0}}
+.rot{display:inline-block;color:var(--sun)}
+.rot.swap{animation:wordin .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wordin{from{transform:translateY(60%) rotate(4deg);opacity:0}}
+.hero h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.ticker{background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px}
+.ticker .tk{display:inline-flex;gap:40px;padding:10px 0;animation:tick 40s linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+.ticker button{all:unset;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.ticker button:hover,.ticker button:focus-visible{text-decoration:underline}
+.ticker b{font-family:var(--disp);color:var(--deep)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.btn{transition:transform .15s}.btn:hover:not(:disabled){transform:translateY(-2px) rotate(-1.5deg)}.btn:active:not(:disabled){transform:scale(.95)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,1.2,.4,1)}
+.rv.in{opacity:1;transform:none}
+.search{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px #0d1f7a40;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;position:relative;margin-bottom:-60px}
+.search label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.search select,.search input,.field input{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);width:100%}
+.search .btn{min-height:46px}
+.fun{font-size:13px;color:#dfe5ff;margin:14px 0 0}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg><use href="#inf"/></svg>Infinity Airline</a>
+  <div class="links"><a href="#book">Book</a><a href="#trips">My trips</a><a href="#board">Departures</a><a href="#plane">The plane</a><a href="#cabins">Cabins</a><a href="#miles">Miles</a><a href="#brand">Brand</a><a href="#staff" class="stafflink">Staff</a></div>
+  <button id="snd" class="snd" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w1" d="M16 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+</div></nav>
+
+<div class="ticker" aria-label="Fare deals"><div class="tk" id="tk"></div></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="sun" aria-hidden="true"></div>
+    <span class="cloud" style="width:200px;height:40px;top:22%;animation-duration:38s;animation-delay:-20s"></span>
+    <span class="cloud" style="width:120px;height:26px;top:12%;animation-duration:52s;animation-delay:-8s"></span>
+    <span class="cloud" style="width:280px;height:54px;top:58%;animation-duration:30s;animation-delay:-14s"></span>
+    <span class="cloud" style="width:160px;height:32px;top:70%;animation-duration:44s;animation-delay:-33s"></span>
+    <h1 style="position:relative"><span class="w">Fly</span> <span class="w" style="animation-delay:.1s">further</span> <span class="w" style="animation-delay:.2s">than</span><br><span class="w" style="animation-delay:.3s"><span class="rot" id="rot">forever.</span></span></h1>
+    <p style="position:relative">16 cities, one ultramarine fleet, and seats that recline into next week. Book a flight below and walk away with a boarding pass.</p>
+    <div class="sky">
+      <div class="flyer" id="flyer" title="Tap me">
+        <span class="trail" style="left:5%;top:58%;width:180px"></span>
+        <span class="trail" style="left:20%;top:72%;width:120px;animation-delay:.5s"></span>
+        <span class="trail" style="left:2%;top:80%;width:220px;animation-delay:.9s"></span>
+        <svg class="pl" viewBox="0 0 1000 260" role="img" aria-label="Infinity Airline jet in ultramarine and coral livery"><use href="#jet"/></svg>
+      </div>
+    </div>
+    <form class="search" id="sform">
+      <label>From<select id="from"></select></label>
+      <label>To<select id="to"></select></label>
+      <label>Date<input type="date" id="date"></label>
+      <label>Travelers<select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Cabin<select id="cls"><option value="main">Main Cabin</option><option value="plus">Horizon Plus</option><option value="suite">Infinity Suite</option></select></label>
+      <button class="btn" type="submit">Find flights</button>
+    </form>
+  </div>
+  <div style="height:90px"></div>
+</header>
+
+<style>
+#book{padding-top:110px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.steps li{padding:8px 14px;border-radius:999px;background:var(--card);color:var(--soft);font-weight:600;font-size:14px}
+.steps li.on{background:var(--blue);color:#fff}.steps li.done{color:var(--ink)}
+.flow{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,32px);min-height:220px}
+.fl{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.fl .times{display:flex;align-items:center;gap:14px;font-family:var(--disp);font-size:24px;font-weight:600;flex-wrap:wrap}
+.fl .line{flex:1;min-width:60px;height:2px;background:var(--line);position:relative}
+.fl .line svg{position:absolute;left:50%;top:-8px;width:28px;height:16px;transform:translateX(-50%);color:var(--coral);background:var(--bg)}
+.fl .meta{color:var(--soft);font-size:14px}
+.fl .price{text-align:right}.fl .price b{font-family:var(--disp);font-size:26px;display:block}
+.pop{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pop button{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.cabinwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+@media(max-width:820px){.cabinwrap{grid-template-columns:minmax(0,1fr)}}
+.fuse{background:var(--bg);border:3px solid var(--line);border-radius:140px 140px 40px 40px;padding:70px 14px 24px;max-width:380px;margin:0 auto}
+.srow{display:grid;grid-template-columns:repeat(3,1fr) 28px repeat(3,1fr);gap:5px;margin-bottom:5px;align-items:center}
+.srow .n{text-align:center;font-size:12px;color:var(--soft)}
+.seat{aspect-ratio:1;border-radius:7px 7px 4px 4px;border:0;cursor:pointer;font-size:11px;font-weight:700;padding:0;min-height:32px;color:#fff}
+.seat.main{background:#8fa3ee}.seat.plus{background:#4a6cf0}.seat.suite{background:var(--deep);aspect-ratio:auto;height:52px;border-radius:12px}
+.seat.taken{background:var(--line)!important;color:transparent;cursor:not-allowed}
+.seat.off{opacity:.28;cursor:not-allowed}
+.seat.sel{background:var(--coral)!important;outline:3px solid var(--sun)}
+.gap{height:14px}
+.legend{display:grid;gap:8px;font-size:14px}.legend span{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.side{background:var(--bg);border-radius:16px;padding:20px;position:sticky;top:84px}
+.field{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.field label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.err{color:var(--coral);font-weight:600}
+.fl{transition:transform .2s,border-color .2s;animation:slidein .5s both}
+.fl:nth-child(3){animation-delay:.08s}.fl:nth-child(4){animation-delay:.16s}
+.fl:hover{transform:translateX(6px);border-color:var(--coral)}
+.fl .line svg{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%{left:0}100%{left:100%}}
+@keyframes slidein{from{transform:translateX(-30px);opacity:0}}
+.seat{transition:transform .12s}.seat:not(:disabled):hover{transform:scale(1.18)}
+.seat.sel{animation:pop .35s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{from{transform:scale(.5)}}
+.flow>*{animation:fade .35s both}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.cf{position:fixed;top:-20px;width:10px;height:16px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+</style>
+<section id="book"><div class="wrap">
+  <h2>Book a flight</h2>
+  <ol class="steps" id="steps"></ol>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<style>
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;margin-top:20px}
+.bp{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:#fff;color:#0b1230;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0d1f7a30;position:relative;animation:print .8s cubic-bezier(.2,1.4,.4,1) both;transition:transform .25s}
+.bp:nth-child(2){animation-delay:.15s}.bp:nth-child(3){animation-delay:.3s}.bp:nth-child(n+4){animation-delay:.45s}
+.bp:hover{transform:rotate(-1deg) scale(1.02)}
+.bp::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-100%);animation:shine 3s 1s infinite;pointer-events:none}
+@keyframes print{from{transform:translateY(-40px) rotate(-4deg);opacity:0}}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.bp .main{padding:18px 20px}
+.bp .top{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;margin:-18px -20px 16px;padding:12px 20px;font-family:var(--disp);font-weight:800;font-size:14px}
+.bp .top svg{width:34px;height:18px;color:var(--coral);vertical-align:-4px;margin-right:6px}
+.bp .route{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:800;font-size:34px}
+.bp .route svg{width:34px;height:18px;color:var(--coral)}
+.bp .cities{display:flex;justify-content:space-between;font-size:13px;color:#5a6386;margin-bottom:12px}
+.bp dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.bp dt{font-size:11px;color:#5a6386;text-transform:none}.bp dd{margin:0;font-weight:700;font-size:16px}
+.bp .stub{background:var(--coral);color:#fff;padding:18px 14px;border-left:3px dashed #fff;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.bp .stub b{font-family:var(--disp);font-size:26px}
+.bp .bar{background:#fff;border-radius:6px;padding:6px;margin-top:auto}
+.bpbar{margin-top:14px;padding:4px 0}.bpbar svg{height:46px}
+@media(max-width:520px){.bp{grid-template-columns:1fr}.bp .stub{border-left:0;border-top:3px dashed #fff}.bp dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#trips{background:var(--card)}
+.lookup{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.lookup label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.lookup input{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.tl{display:grid;gap:10px;margin-top:24px}
+.tl button{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;min-height:44px}
+.tl b{font-family:var(--disp)}
+.cxbox{margin-top:28px;background:var(--bg);border:2px dashed var(--line);border-radius:18px;padding:20px}
+.cxbox .btn.ghost{border-color:var(--coral);color:var(--coral)}
+.prow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.prow .note{font-size:14px}
+.bp .stub .bigb+.bigb{margin-top:-2px}
+.okmsg{background:#123d2c;color:#b5ffd8;border-radius:12px;padding:12px 16px;font-weight:600}
+</style>
+<section id="trips"><div class="wrap">
+  <h2>My trips</h2>
+  <p class="lede">Find a booking by its six-letter code and the last name on it, or open one of the trips saved in this browser.</p>
+  <form class="lookup" id="lform">
+    <label>Booking code<input id="lcode" maxlength="6" autocomplete="off" style="text-transform:uppercase"></label>
+    <label>Last name<input id="lname" autocomplete="off"></label>
+    <button class="btn" type="submit">Find trip</button>
+  </form>
+  <div id="lout"></div>
+  <div class="tl" id="tlist"></div>
+</div></section>
+
+<style>
+#board{background:#0a0f2c;color:#fff}
+#board h2{color:#fff}#board .lede{color:#a9b1d6}
+.fids{background:#05081c;border-radius:18px;padding:12px;font-family:'Unbounded',monospace}
+.fids .r{display:grid;grid-template-columns:70px 90px minmax(0,1fr) 70px 130px;gap:10px;padding:12px 10px;border-bottom:1px solid #1b2250;align-items:center;font-size:15px}
+.fids .r.h{color:#7f8ac0;font-size:12px;font-family:Inter,sans-serif;font-weight:600}
+.fids .t{color:var(--sun)}
+.st{font-size:13px;font-weight:600}.st.ok{color:#7df0b0}.st.bd{color:var(--coral);animation:blink 1.2s steps(2) infinite}.st.dl{color:var(--sun)}.st.gone{color:#6a74a8}.st.cx{color:#ff6b8a;text-decoration:line-through}
+@keyframes blink{50%{opacity:.35}}
+.fids i{display:inline-block;font-style:normal;animation:flap .45s both;transform-origin:50% 50%}
+@keyframes flap{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-20deg);opacity:1}}
+.fids .r:not(.h){transition:background .2s}.fids .r:not(.h):hover{background:#141b45}
+#map{background:var(--deep);color:#fff;overflow:hidden}
+#map h2{color:#fff}#map .lede{color:#c4ccf5}
+.mapbox{position:relative;border-radius:24px;background:radial-gradient(circle at 45% 40%,#2a47d9 0,#0d1f7a 70%);overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.arc{fill:none;stroke:#ff6a3d;stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.mapbox.in .arc{animation:draw 1.6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.city{cursor:pointer}.city text{fill:#fff;font:600 13px Inter,sans-serif;paint-order:stroke;stroke:#0d1f7a;stroke-width:4px}
+.city circle.d{fill:var(--sun)}.city circle.h{fill:var(--sun);opacity:.3;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.city:hover text,.city:focus text{fill:var(--sun)}
+@keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+@media(max-width:600px){.fids .r{grid-template-columns:56px minmax(0,1fr) 92px;font-size:13px}.fids .r .x{display:none}}
+</style>
+<section id="map"><div class="wrap">
+  <h2>Where we fly</h2>
+  <p class="lede">Every route starts in Los Angeles. Tap a city to search flights there.</p>
+  <div class="mapbox" id="mapbox"><svg id="mapsvg" viewBox="0 0 1000 480" role="img" aria-label="Route map from Los Angeles to 15 cities"></svg></div>
+</div></section>
+
+<section id="board"><div class="wrap">
+  <h2>Departures from Los Angeles</h2>
+  <p class="lede">Live from gate area B, updated every minute from the clock on your device.</p>
+  <div class="fids" id="fids"></div>
+</div></section>
+
+<style>
+.plgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:900px){.plgrid{grid-template-columns:minmax(0,1fr)}}
+.livery{background:linear-gradient(#dfe7ff,#f5f8ff);border-radius:24px;padding:16px}
+:root[data-theme=dark] .livery{background:linear-gradient(#151d52,#0f1640)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .livery{background:linear-gradient(#151d52,#0f1640)}}
+.livery text.c{font:600 15px Inter,sans-serif;fill:var(--ink)}
+.livery line{stroke:var(--coral);stroke-width:2}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.specs div{background:var(--card);border-radius:14px;padding:14px}
+.specs b{display:block;font-family:var(--disp);font-size:24px;color:var(--blue)}
+:root[data-theme=dark] .specs b{color:#8fa3ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .specs b{color:#8fa3ee}}
+.specs span{font-size:14px;color:var(--soft)}
+.topv{width:100%;max-width:340px;display:block;margin:0 auto;animation:spin 14s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-8px)}}
+.paints{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.paints button{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px 8px 8px;min-height:44px;cursor:pointer;font-weight:600;transition:transform .15s}
+.paints button:hover{transform:translateY(-2px)}
+.paints button[aria-pressed=true]{border-color:var(--coral);background:var(--card)}
+.paints i{width:28px;height:28px;border-radius:50%;display:block}
+.livery svg{transition:filter .3s}.livery.flash svg{animation:paint .6s}
+@keyframes paint{40%{filter:brightness(1.6) saturate(1.4);transform:scale(1.02)}}
+.specs div{transition:transform .2s}.specs div:hover{transform:translateY(-4px) rotate(-1deg)}
+</style>
+<style>
+.ftabs{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 14px}
+.grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grp>span{font-weight:700;color:var(--soft);font-size:13px;margin-right:2px}
+.ftabs button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600;transition:transform .15s}
+.ftabs button:hover{transform:translateY(-2px)}
+.ftabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ftabs #lineup[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+#stage svg{display:block;width:100%;height:auto}
+.jet-in{animation:taxi .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes taxi{from{transform:translateX(35%);opacity:0}}
+.finfo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 32px;margin:24px 0 20px;align-items:start}
+@media(max-width:800px){.finfo{grid-template-columns:minmax(0,1fr)}}
+.finfo h3{font-size:clamp(24px,3vw,34px);font-weight:800;margin:0}
+.finfo .mk{color:var(--coral);font-weight:700;font-size:14px}
+.finfo p{margin:8px 0 0}.finfo .use{color:var(--soft)}
+.lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:6px 28px;align-items:end}
+.lineup button{all:unset;cursor:pointer;display:block;border-radius:14px;padding:6px 8px}
+.lineup button:hover,.lineup button:focus-visible{background:#ffffff66;outline:2px solid var(--coral)}
+.paints>span{font-weight:700;color:var(--soft);font-size:13px;align-self:center;min-width:52px}
+.dz{width:28px;height:28px;border-radius:50%;display:block;background:#fff;border:2px solid #1d3fd6}
+.dz-swoosh{background:linear-gradient(160deg,#fff 45%,#ff6a3d 45% 58%,#1d3fd6 58%)}
+.dz-ribbon{background:radial-gradient(circle at 30% 60%,#1d3fd6 22%,transparent 23%),radial-gradient(circle at 70% 40%,#ff6a3d 22%,transparent 23%),#fff}
+.dz-comet{background:linear-gradient(90deg,#1d3fd6 40%,#fff);box-shadow:inset 0 0 0 4px #1d3fd6}
+.dz-classic{background:linear-gradient(#fff 58%,#ff6a3d 58% 66%,#1d3fd6 66%)}
+.shim{animation:shim 3.6s ease-in-out infinite}
+@keyframes shim{0%{transform:skewX(-25deg) translateX(0)}70%,100%{transform:skewX(-25deg) translateX(var(--sx))}}
+.flow{animation:flowd 1.6s linear infinite}@keyframes flowd{to{stroke-dashoffset:calc(-1 * var(--d))}}
+.zip{animation:zip 1.8s linear infinite}@keyframes zip{0%{transform:translateX(30px);opacity:0}25%{opacity:1}100%{transform:translateX(-60px);opacity:0}}
+.lineup b{font-size:14px}.lineup small{color:var(--soft);font-size:13px}
+.lineup .jet-in{animation-delay:calc(var(--i)*90ms)}
+</style>
+<section id="plane"><div class="wrap">
+  <h2>Meet the fleet</h2>
+  <p class="lede">73 jets from Boeing and Airbus, all in Infinity paint. Pick one to see it up close, or line them all up. Every drawing uses the same scale, so you can compare sizes.</p>
+  <div class="ftabs" id="ftabs"></div>
+  <div class="paints" id="designs" role="group" aria-label="Paint design"></div>
+  <div class="paints" id="paints" role="group" aria-label="Paint colors"></div>
+  <div id="plgrid"><div class="livery" id="livery"><div id="stage"></div></div></div>
+  <div class="finfo" id="finfo"></div>
+  <div class="specs" id="specs" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
+  <p class="note" style="margin-top:14px">Lengths, wingspans and ranges are approximate figures for each model. Seat counts and fleet sizes are Infinity's own make-believe.</p>
+</div></section>
+
+<style>
+#cabins{background:var(--card)}
+.cab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.cab article{background:var(--bg);border-radius:20px;padding:24px;border-top:8px solid var(--c);transition:transform .25s,box-shadow .25s}
+.cab article:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 40px #0d1f7a30}
+.cab article:nth-child(2):hover{transform:translateY(-8px) rotate(1deg)}
+.tier.in .b{animation:grow 1.1s cubic-bezier(.2,1.2,.4,1) both}
+.tier:nth-child(2) .b{animation-delay:.15s}.tier:nth-child(3) .b{animation-delay:.3s}.tier:nth-child(4) .b{animation-delay:.45s}
+@keyframes grow{from{transform:scaleX(0)}}.tier .b{transform-origin:left}
+.tier:last-child .b{background:linear-gradient(90deg,#ff6a3d,#ffd34d,#ff6a3d)!important;background-size:200%!important;animation:grow 1.1s .45s cubic-bezier(.2,1.2,.4,1) both,glow 3s linear infinite}
+@keyframes glow{to{background-position:200%}}
+.bk>div{transition:transform .25s}.bk>div:hover{transform:translateY(-6px) rotate(1deg)}
+.big{animation:loop 6s ease-in-out infinite}@keyframes loop{50%{transform:rotateY(180deg)}}
+.cab .p{font-family:var(--disp);font-size:30px;font-weight:800;margin:4px 0 12px}
+.cab ul{margin:0;padding-left:18px;color:var(--soft)}.cab li{margin:4px 0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:40px}
+.menu div{border-left:4px solid var(--coral);padding-left:16px}
+.menu p{margin:4px 0;color:var(--soft)}
+</style>
+<section id="cabins"><div class="wrap">
+  <h2>Three cabins, no bad seats</h2>
+  <p class="lede">Fares below are the starting price for a short hop. Longer routes cost more; the booking search shows the exact fare.</p>
+  <div class="cab" id="cab"></div>
+  <h3 style="margin-top:48px">On the menu this month</h3>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<style>
+.tiers{display:grid;gap:12px}
+.tier{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center}
+.tier .b{height:44px;border-radius:12px;display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.tier h3{margin:0;font-size:17px}.tier small{display:block;color:var(--soft);font-size:13px;font-family:Inter,sans-serif;font-weight:500}
+@media(max-width:600px){.tier{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="miles"><div class="wrap">
+  <h2>Infinity Miles: the tier that never ends</h2>
+  <p class="lede">Earn one mile for every kilometre you fly with us, plus a bonus in Horizon Plus (×1.5) and the Suite (×3). Status runs for 12 months from the day you reach it.</p>
+  <div class="tiers" id="tiers"></div>
+</div></section>
+
+<style>
+#brand{background:var(--deep);color:#fff}
+#brand h2{color:#fff}#brand .lede{color:#c4ccf5}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.bk>div{background:#ffffff12;border-radius:20px;padding:24px}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sw div{border-radius:12px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:600}
+.big{width:100%;max-width:220px;height:auto;color:var(--coral);display:block;margin:10px 0 16px}
+footer{background:#05081c;color:#a9b1d6;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<section id="brand"><div class="wrap">
+  <h2>Brand kit</h2>
+  <p class="lede">The pieces to paint a plane, print a ticket or dress a gate in Infinity colors.</p>
+  <div class="bk">
+    <div><h3>The loop</h3><svg class="big" viewBox="0 0 60 32"><use href="#inf" width="60" height="32"/></svg><p style="margin:0;color:#c4ccf5">One unbroken line that ends where it starts, like a round trip. Always coral on ultramarine, or ultramarine on white.</p></div>
+    <div><h3>Colors</h3><div class="sw">
+      <div style="background:#1d3fd6">Ultramarine #1D3FD6</div>
+      <div style="background:#ff6a3d">Coral #FF6A3D</div>
+      <div style="background:#0d1f7a">Midnight #0D1F7A</div>
+      <div style="background:#ffd34d;color:#0b1230">Runway sun #FFD34D</div>
+    </div></div>
+    <div><h3>Type</h3><p style="font-family:Unbounded;font-weight:800;font-size:30px;margin:8px 0 4px;line-height:1.1">Unbounded</p><p style="margin:0 0 16px;color:#c4ccf5">Headlines, gate signs, the wordmark</p><p style="font-size:24px;font-weight:600;margin:0 0 4px">Inter</p><p style="margin:0;color:#c4ccf5">Everything else: fares, menus, fine print</p></div>
+    <div><h3>Voice</h3><p style="margin:0;color:#c4ccf5">Calm, warm and a little cosmic. We say "see you on the other side" when we land, and we never say "unfortunately".</p><p style="margin:14px 0 0;font-family:Unbounded;font-weight:600">Fly further than forever.</p></div>
+  </div>
+</div></section>
+
+<style>
+.staff{position:fixed;inset:0;z-index:50;background:#070b22;color:#e8ecff;overflow-y:auto;animation:fade .3s both}
+.staff[hidden]{display:none}
+.staff .bar{position:sticky;top:0;z-index:2;background:#0d1440;border-bottom:3px solid var(--sun);display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px clamp(16px,4vw,40px)}
+.staff .bar .logo{font-size:17px}.staff .bar .logo em{font-style:normal;background:var(--sun);color:#0b1230;border-radius:6px;padding:2px 8px;font-size:12px;margin-left:4px}
+.staff .clk{font-family:var(--disp);color:var(--sun);font-size:20px;margin-left:auto}
+.staff .x,.scanv .x{background:#ffffff18;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:16px clamp(16px,4vw,40px) 0;max-width:1320px;margin:0 auto}
+.stabs button{background:transparent;color:#a9b1d6;border:2px solid #232c66;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+.stabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#spanel{max-width:1320px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 60px}
+#spanel h3{font-size:22px;margin:0 0 6px}#spanel .sub{color:#a9b1d6;margin:0 0 18px;font-size:14px}
+.stbl{width:100%;border-collapse:collapse;font-size:14px}
+.stbl th{text-align:left;color:#7f8ac0;font-weight:600;font-size:12px;padding:8px;border-bottom:2px solid #232c66;white-space:nowrap}
+.stbl td{padding:9px 8px;border-bottom:1px solid #1a2152;vertical-align:middle}
+.stbl tr{transition:background .2s}.stbl tbody tr:hover{background:#10184a}
+.stbl .t{font-family:var(--disp);color:var(--sun)}
+.stbl select,.sin{background:#10184a;color:#fff;border:2px solid #232c66;border-radius:10px;padding:6px 8px;min-height:40px;font-size:15px}
+.sb{background:#1c2766;color:#fff;border:0;border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .12s}
+.sb:hover{background:#2a378a;transform:translateY(-1px)}.sb.hot{background:var(--coral)}.sb.go{background:#1f8a5a}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-ok{background:#123d2c;color:#7df0b0}.c-bd{background:#4a1d12;color:#ffb199}.c-dl{background:#43360c;color:var(--sun)}.c-gone{background:#1a2152;color:#7f8ac0}.c-cx{background:#5a0f1e;color:#ff8aa0}.c-in{background:#13305e;color:#8fc4ff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.tiles div{background:#0d1440;border-radius:16px;padding:16px;animation:slidein .4s both}
+.tiles b{display:block;font-family:var(--disp);font-size:30px;color:#fff}.tiles span{color:#a9b1d6;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fgrid button{all:unset;cursor:pointer;background:#0d1440;border-radius:14px;padding:12px;display:grid;gap:4px;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.fgrid button:hover,.fgrid button:focus-visible{transform:translateY(-3px);border-color:var(--coral)}
+.fgrid b{font-family:var(--disp);font-size:15px}.fgrid small{color:#a9b1d6;font-size:12px}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb i{display:block;height:18px;border-radius:6px;background:linear-gradient(90deg,var(--coral),var(--sun));transform-origin:left;animation:grow .9s cubic-bezier(.2,1.2,.4,1) both}
+.empty{background:#0d1440;border-radius:16px;padding:24px;color:#a9b1d6}
+.gtop{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.gsel{display:grid;gap:4px;font-size:12px;color:#7f8ac0;font-weight:600;flex:1;min-width:260px}
+.gsel select{background:#10184a;color:#fff;border:2px solid #232c66;border-radius:12px;padding:8px 10px;min-height:46px;font-size:16px}
+.ggrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.ggrid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.ggrid,.ggrid2{grid-template-columns:minmax(0,1fr)}}
+.gctl,.gbox{background:#0d1440;border-radius:18px;padding:18px}
+.bigbtn{width:100%;background:var(--coral);color:#fff;border:0;border-radius:16px;padding:18px;font:800 20px var(--disp);cursor:pointer;box-shadow:0 6px 0 #b8401f;transition:transform .1s,box-shadow .1s}
+.bigbtn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #b8401f}.bigbtn:disabled{opacity:.4;cursor:default}
+.sb:disabled{opacity:.4;cursor:default}
+.gd{background:#02041a;border:6px solid #1b2250;border-radius:18px;padding:16px 20px;color:#fff;font-family:Inter,sans-serif;box-shadow:inset 0 0 60px #1d3fd633}
+.gd-top{display:flex;justify-content:space-between;gap:10px;color:#a9b1d6;font-size:14px;flex-wrap:wrap}.gd-top b{color:var(--sun);font-family:var(--disp);font-size:18px}
+.gd-logo{display:flex;align-items:center;gap:6px;font-family:var(--disp);font-weight:800;color:#fff}.gd-logo svg{width:30px;height:16px;color:var(--coral)}
+.gd-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:16px 0;align-items:center}
+.gd-no{color:#a9b1d6;font-size:14px}.gd-to{font:800 clamp(30px,4vw,52px)/1.05 var(--disp);margin:4px 0}.gd-t{color:#c4ccf5;font-size:14px}.gd-dl{color:var(--sun)}
+.gd-st{border-radius:14px;padding:14px;text-align:center;background:#1d3fd6}
+.gd-st small{display:block;font-size:13px;opacity:.85}.gd-st strong{display:block;font:800 clamp(24px,3vw,38px)/1.1 var(--disp);margin:4px 0}.gd-st span{font-size:13px;opacity:.9}
+.gd-st.go{background:#1d3fd6}.gd-st.fin{background:var(--coral)}.gd-st.cl{background:#3a1022}.gd-st.wt{background:#141b45}
+@keyframes glowb{50%{box-shadow:0 0 30px #4a6cf0}}
+.gd-grp{display:flex;gap:6px;flex-wrap:wrap}.gd-grp span{flex:1;min-width:80px;text-align:center;border-radius:8px;padding:6px;font-size:12px;font-weight:700;background:#141b45;color:#7f8ac0}
+.gd-grp .done{background:#123d2c;color:#7df0b0}.gd-grp .now{background:var(--sun);color:#0b1230}
+.gd-bar{height:10px;background:#141b45;border-radius:6px;margin-top:14px;overflow:hidden}.gd-bar i{display:block;height:100%;background:linear-gradient(90deg,#2bd47f,var(--sun))}
+.gd-foot{font-size:13px;color:#a9b1d6;margin-top:6px}
+.gd,.gd *{animation:none!important;transition:none!important}
+.pview{position:fixed;inset:0;z-index:70;cursor:pointer;background:#02041a;display:flex;align-items:center;justify-content:center;padding:3vw;overflow:auto}.pview[hidden]{display:none}
+.pview .gd.big{width:100%;max-width:1400px;border-width:10px;padding:3vw}.pview .gd.big .gd-to{font-size:clamp(48px,9vw,130px)}.pview .gd.big .gd-st strong{font-size:clamp(36px,6vw,80px)}.pview .gd.big .gd-top,.pview .gd.big .gd-t{font-size:clamp(14px,1.6vw,24px)}.pview .gd.big .gd-grp span{font-size:clamp(12px,1.3vw,20px);padding:10px}
+.pvx{position:fixed;top:14px;right:14px}
+.printer{position:relative;height:150px;background:linear-gradient(#2a3270,#141b45);border-radius:16px 16px 8px 8px;margin:6px 0 14px;overflow:hidden}
+.pslot{position:absolute;left:12%;right:12%;top:18px;height:8px;background:#02041a;border-radius:4px;z-index:2}
+.plight{position:absolute;right:14px;top:14px;width:10px;height:10px;border-radius:50%;background:#2bd47f;opacity:.4}.plight.on{opacity:1;animation:blink .3s steps(2) infinite;background:var(--sun)}
+.pout{position:absolute;left:14%;right:14%;top:22px;transform:translateY(-100%)}.pout.go{animation:printout 1.3s ease-in-out forwards}
+@keyframes printout{0%{transform:translateY(-100%)}80%{transform:translateY(4px)}100%{transform:translateY(4px)}}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mp{background:#fff;color:#0b1230;border-radius:10px;padding:8px;display:grid;gap:6px;font-size:12px;cursor:grab;animation:print .5s both;box-shadow:0 4px 12px #0006}
+.mp:active{cursor:grabbing}.mp-h{display:flex;gap:6px;align-items:center;background:var(--blue);color:#fff;margin:-8px -8px 0;padding:6px 8px;border-radius:10px 10px 0 0;font-weight:700}.mp-h svg{width:22px;height:12px;color:var(--coral)}.mp-h span:last-child{margin-left:auto}
+.mp-b{display:grid}.mp .sb{min-height:36px}
+.scanner{position:relative;height:150px;border-radius:16px;background:#02041a;border:3px dashed #232c66;display:grid;place-items:center;overflow:hidden;transition:border-color .2s}
+.scanner.hover{border-color:var(--sun)}.swin{width:80%;display:grid;place-items:center;color:#7f8ac0;font-size:14px}.swin svg{background:#fff;padding:6px;border-radius:6px}
+.laser{position:absolute;left:6%;right:6%;height:3px;top:20%;background:#ff2d2d;box-shadow:0 0 12px 3px #ff2d2d;opacity:.25}
+.scanning .laser{opacity:1;animation:sweep .45s ease-in-out 2 alternate}@keyframes sweep{to{top:80%}}
+.slog{margin-top:12px;display:grid;gap:6px;font-size:13px}.slog div{border-radius:10px;padding:8px 10px;background:#141b45;animation:slidein .3s}
+.slog .ok{background:#123d2c;color:#b5ffd8}.slog .bad{background:#5a0f1e;color:#ffc2cc}.slog .warn{background:#43360c;color:#ffe9a3}.slog .in{background:#13305e;color:#cfe3ff}
+.slog .sb{margin-top:6px;display:inline-block}
+.gseat{display:grid;gap:3px;justify-content:center}.gr{display:grid;grid-template-columns:20px repeat(7,16px);gap:3px;align-items:center}.gr span{font-size:10px;color:#7f8ac0;text-align:right}
+.gr i{display:block;height:14px;border-radius:3px;background:#141b45}.gr i.e{background:none}.gr i.tk{background:#1a2152}.gr i.s-booked{background:#8c93b8}.gr i.s-checked{background:#4f8dff}.gr i.s-boarded{background:#2bd47f;animation:pop .4s}
+.gseat.pick .gr{grid-template-columns:20px repeat(7,26px)}.cs{height:24px;border:0;border-radius:5px;background:#4f8dff;color:#fff;cursor:pointer;font-size:12px;padding:0}.cs.no{background:#1a2152;cursor:not-allowed}.cs.on{background:var(--coral);outline:2px solid var(--sun)}
+.gdlg{position:fixed;inset:0;z-index:60;background:#02041acc;display:grid;place-items:center;padding:16px;animation:fade .2s}
+.gdin{background:#0d1440;border-radius:20px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;border:2px solid #232c66}
+.fchoices{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sync{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#43360c;color:var(--sun)}.sync.on{background:#123d2c;color:#7df0b0}
+.bct{font-size:11px;font-weight:700;letter-spacing:.05em;text-align:center}
+.bigb{background:#ffffff33;color:#fff;border:0;border-radius:8px;padding:6px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+.scanv{position:fixed;inset:0;z-index:65;background:#070b22;color:#e8ecff;overflow-y:auto}.scanv[hidden]{display:none}
+.scanv .bar{position:sticky;top:0;background:#0d1440;border-bottom:3px solid var(--coral);display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px clamp(16px,4vw,40px)}
+.scanv .logo em{font-style:normal;background:var(--coral);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;margin-left:4px}
+.scwrap{max-width:720px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 60px;display:grid;gap:16px}
+.scres{border-radius:20px;padding:28px 20px;text-align:center;display:grid;gap:6px;min-height:170px;align-content:center}
+.scres strong{font:800 clamp(26px,6vw,40px)/1.1 var(--disp)}.scres span{font-size:16px}
+.scres.idle{background:#141b45;color:#c4ccf5}.scres.busy{background:#13305e;color:#cfe3ff}.scres.ok{background:#1f8a5a;color:#fff}.scres.warn{background:#8a6a10;color:#fff}.scres.bad{background:#a3203a;color:#fff}
+.scanv .tiles b{font-size:22px}.scanv .tiles{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.scbtns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}.scbtns label{display:grid;place-items:center;text-align:center;min-height:56px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.bigbc{position:fixed;inset:0;z-index:80;background:#fff;color:#0b1230;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:5vw;cursor:pointer}.bigbc[hidden]{display:none}
+.bigbc svg{width:92vw;max-width:1100px;height:38vh}.bigbc b{font:800 clamp(22px,5vw,40px) var(--disp);letter-spacing:.06em}.bigbc span{font-size:15px;color:#5a6386}
+
+</style>
+<div class="staff" id="staff" hidden role="dialog" aria-label="Staff screen">
+  <div class="bar"><span class="logo"><svg viewBox="0 0 60 32" style="width:36px;height:20px;color:var(--coral)"><use href="#inf" width="60" height="32"/></svg>Infinity Ops <em>STAFF</em></span><span class="sync" data-sync>This device only</span><span class="clk" id="clk"></span><button class="x" data-openscan>Scanner screen</button><button class="x" id="sx">Exit staff screen</button></div>
+  <div class="stabs" role="tablist" id="stabs"></div>
+  <div id="spanel"></div>
+</div>
+<div class="pview" id="pview" hidden role="dialog" aria-label="Gate screen for passengers"></div>
+<div class="scanv" id="scanv" hidden role="dialog" aria-label="Gate scanner">
+  <div class="bar"><span class="logo"><svg viewBox="0 0 60 32" style="width:36px;height:20px;color:var(--coral)"><use href="#inf" width="60" height="32"/></svg>Infinity Scanner <em>GATE</em></span><span class="sync" data-sync>This device only</span><button class="x" id="scx" style="margin-left:auto">Exit scanner</button></div>
+  <div class="scwrap">
+    <label class="gsel">Flight being boarded<select id="scfl"></select></label>
+    <div class="scres idle" id="scres" aria-live="assertive"><strong>Ready to scan</strong><span>Take a photo of the barcode on a boarding pass</span></div>
+    <div class="scbtns"><label class="bigbtn" for="scam" tabindex="0">Scan with camera</label><input type="file" id="scam" accept="image/*" capture="environment" class="vh"><label class="sb" for="spick" tabindex="0">Choose a photo</label><input type="file" id="spick" accept="image/*" class="vh"></div>
+    <form id="scform" class="row" style="margin:0"><input class="sin" id="sctxt" placeholder="Or type the code under the barcode" aria-label="Boarding pass code" autocomplete="off" style="flex:1;min-width:200px"><button class="sb go">Check</button></form>
+    <div class="tiles" id="sctiles" style="margin:18px 0 0"></div>
+    <h3 style="font-size:16px;margin:10px 0 8px">Recent scans</h3><div class="slog" id="sclog"></div>
+  </div>
+</div>
+<div class="bigbc" id="bigbc" hidden role="dialog" aria-label="Boarding pass barcode"></div>
+
+<footer><div class="wrap"><span>Infinity Airline · Est. 2026 · Hub: Los Angeles (LAX)</span><span>A made-up airline, just for fun. No real flights, fares or tickets.</span></div></footer>
+
+<script>
+{
+let actx=null;const snd={on:true};try{snd.on=localStorage.getItem("infinity-sound")!=="off"}catch{}
+function ax(){if(!snd.on)return null;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}catch{return null}}
+function tone(f1,f2,d,type,g,t0){const c=ax();if(!c)return;const t=c.currentTime+(t0||0),o=c.createOscillator(),v=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g||.15,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,f1,f2,g,t0){const c=ax();if(!c)return;const t=c.currentTime+(t0||0),b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=b;fl.type="bandpass";fl.Q.value=.7;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g||.2,t+d*.3);v.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(v).connect(c.destination);s.start(t)}
+const SFX={tick:()=>tone(1500,900,.04,"triangle",.05),pop:()=>tone(420,980,.09,"sine",.18),ding:()=>tone(1318,0,.5,"sine",.14),
+ chime:()=>{tone(1046,0,1,"sine",.18);tone(784,0,1.3,"sine",.18,.5)},fan:()=>[523,659,784,1046].forEach((f,i)=>tone(f,0,i===3?.7:.3,"triangle",.13,i*.12)),
+ takeoff:()=>{noise(1.8,250,4500,.4);tone(60,240,1.7,"sawtooth",.045)},whoosh:()=>noise(.9,2800,350,.3),
+ flap:()=>{for(let i=0;i<16;i++)noise(.025,3500,2800,.14,i*.04)},err:()=>tone(170,110,.28,"square",.07)};
+function say(t){if(!snd.on)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u)}catch{}}
+document.addEventListener("pointerdown",e=>{if(e.target.closest("button,select,a,.city,input[type=date]"))SFX.tick()},true);
+const AP=[["LAX","Los Angeles",33.94,-118.41],["SFO","San Francisco",37.62,-122.38],["SEA","Seattle",47.45,-122.31],["JFK","New York",40.64,-73.78],["ORD","Chicago",41.97,-87.9],["HNL","Honolulu",21.32,-157.92],["MEX","Mexico City",19.44,-99.07],["GRU","São Paulo",-23.43,-46.47],["KEF","Reykjavík",63.98,-22.6],["LHR","London",51.47,-0.45],["CDG","Paris",49.01,2.55],["DXB","Dubai",25.25,55.36],["CPT","Cape Town",-33.97,18.6],["SIN","Singapore",1.36,103.99],["NRT","Tokyo",35.77,140.39],["SYD","Sydney",-33.94,151.18]];
+const CLS={main:{name:"Main Cabin",m:1,c:"#8fa3ee"},plus:{name:"Horizon Plus",m:1.6,c:"#4a6cf0"},suite:{name:"Infinity Suite",m:3.4,c:"#0d1f7a"}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ap=c=>AP.find(a=>a[0]===c);
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=hash(seed);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rad=x=>x*Math.PI/180;
+function dist(a,b){const A=ap(a),B=ap(b),dl=rad(B[2]-A[2]),dn=rad(B[3]-A[3]);const h=Math.sin(dl/2)**2+Math.cos(rad(A[2]))*Math.cos(rad(B[2]))*Math.sin(dn/2)**2;return 2*6371*Math.asin(Math.sqrt(h))}
+const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const dur=m=>`${m/60|0}h ${m%60}m`;
+const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const nice=s=>new Date(s+"T12:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+const money=n=>"$"+n.toLocaleString();
+const loopIcon='<svg viewBox="0 0 60 32"><use href="#inf" width="60" height="32"/></svg>';
+
+
+// ---------- fleet ----------
+const FLEET=[
+{id:"a220",mk:"Airbus",name:"A220-300",nick:"The Little Loop",L:38.7,span:35.1,Ht:11.5,D:3.7,nac:2.2,eng:2,engName:"2 × Pratt & Whitney PW1500G",range:6300,seats:130,count:12,nl:.07,ny:.6,wheels:1,clr:1.5,fact:"It started life as the Bombardier CSeries before Airbus took it over. Small jet, big windows, and no middle seat on one side.",use:"Short hops like Los Angeles to San Francisco"},
+{id:"b737",mk:"Boeing",name:"737 MAX 8",nick:"The Quick Loop",L:39.5,span:35.9,Ht:12.3,D:4.0,nac:2.1,eng:2,engName:"2 × CFM LEAP-1B",range:6570,seats:166,count:18,nl:.075,ny:.62,wheels:1,clr:1.2,chev:1,fact:"The 737 family first flew in 1967 and is the best-selling jet family ever. Spot the MAX by the sawtooth edges on the back of its engines.",use:"Short and medium routes"},
+{id:"a321",mk:"Airbus",name:"A321neo",nick:"The Long Loop",L:44.5,span:35.8,Ht:11.8,D:4.1,nac:2.4,eng:2,engName:"2 × CFM LEAP-1A",range:7400,seats:196,count:14,nl:.065,ny:.6,wheels:1,clr:1.5,fact:"'neo' means New Engine Option. It's the longest of the A320 family, and long-range versions can even cross an ocean on one aisle.",use:"Medium routes like Los Angeles to New York"},
+{id:"b787",mk:"Boeing",name:"787-9 Dreamliner",nick:"The Dream Loop",L:62.8,span:60.1,Ht:17,D:5.9,nac:3.3,eng:2,engName:"2 × GE GEnx-1B",range:14010,seats:280,count:10,nl:.09,ny:.55,wheels:2,clr:2.2,chev:1,fact:"Half of it is made of carbon-fiber composites, and instead of window shades you press a button to dim the glass.",use:"Long flights like Los Angeles to London"},
+{id:"a350",mk:"Airbus",name:"A350-900",nick:"The Raccoon",L:66.8,span:64.75,Ht:17.05,D:6.1,nac:3.5,eng:2,engName:"2 × Rolls-Royce Trent XWB",range:15000,seats:300,count:8,nl:.07,ny:.58,wheels:2,clr:2.3,mask:1,fact:"Easy to spot: it wears a black 'raccoon mask' around the cockpit windows and has curvy, bird-like wingtips.",use:"Very long flights like Los Angeles to Singapore"},
+{id:"b777",mk:"Boeing",name:"777-300ER",nick:"The Triple Loop",L:73.9,span:64.8,Ht:18.5,D:6.2,nac:3.9,eng:2,engName:"2 × GE90-115B",range:13650,seats:350,count:6,nl:.07,ny:.6,wheels:3,clr:2.3,fact:"Its GE90-115B engines are among the most powerful jet engines ever flown. Count the six wheels on each main landing gear.",use:"Busy long routes like Los Angeles to Tokyo"},
+{id:"b747",mk:"Boeing",name:"747-8 Intercontinental",nick:"The Queen",L:76.3,span:68.4,Ht:19.4,D:6.5,nac:3.1,eng:4,engName:"4 × GE GEnx-2B",range:14300,seats:380,count:2,nl:.07,ny:.62,wheels:2,clr:2.4,hump:1,chev:1,fact:"The Queen of the Skies. The last 747 rolled out of the factory at the end of 2022, and we kept two for the hump: upstairs is our Suite lounge.",use:"Special flights to Sydney and Dubai"},
+{id:"a380",mk:"Airbus",name:"A380-800",nick:"The Double Loop",L:72.7,span:79.8,Ht:24.1,D:8.4,nac:3.4,eng:4,engName:"4 × Rolls-Royce Trent 900",range:14800,seats:500,count:3,nl:.055,ny:.55,wheels:3,clr:2.6,dd:1,fact:"The biggest passenger jet ever built, with two full decks from nose to tail. Airbus stopped making it in 2021, so ours are rare birds.",use:"The busiest long flights, like Los Angeles to London"}];
+const AC=id=>FLEET.find(p=>p.id===id)||FLEET[3];
+let jn=0,lstyle="swoosh";
+const DESIGNS=[["swoosh","Swoosh"],["ribbon","Ribbon"],["comet","Comet"],["classic","Classic stripe"]];
+const hero=()=>{const el=$("#flyer svg.pl");if(el)el.outerHTML=jet(AC("b787"),"hero","pl")};
+function jet(p,mode,cls){
+  const k=11,G=290,L=p.L*k,H=p.D*k,x0=mode?20:(1000-L)/2,xN=x0+L,yB=G-p.clr*k,yT=yB-H,nl=p.nl*L,ft=G-p.Ht*k,hh=p.hump?H*.45:0,f=n=>n.toFixed(1),id="jc"+(jn++);
+  const top=p.hump?`L${f(xN-.36*L)},${f(yT)} C${f(xN-.25*L)},${f(yT-hh)} ${f(xN-.13*L)},${f(yT-hh)} ${f(xN-.07*L)},${f(yT-hh*.55)} C${f(xN-.03*L)},${f(yT-hh*.1)} ${f(xN)},${f(yT+.35*H)} ${f(xN)},${f(yT+p.ny*H)}`
+    :`L${f(xN-nl)},${f(yT)} C${f(xN-nl*.35)},${f(yT)} ${f(xN)},${f(yT+.4*H)} ${f(xN)},${f(yT+p.ny*H)}`;
+  const body=`M${f(x0)},${f(yT+.18*H)} L${f(x0+.1*L)},${f(yT)} ${top} C${f(xN)},${f(yT+.85*H)} ${f(xN-nl*.4)},${f(yB)} ${f(xN-nl)},${f(yB)} L${f(x0+.3*L)},${f(yB)} C${f(x0+.18*L)},${f(yB)} ${f(x0+.07*L)},${f(yT+.55*H)} ${f(x0)},${f(yT+.42*H)} Z`;
+  const bY=yT+(p.dd?.74:.64)*H,mid=(x0+xN)/2;
+  let o=mode==="hero"?"":`<ellipse cx="${f(mid)}" cy="${G}" rx="${f(L*.45)}" ry="4" fill="#0d1f7a" opacity=".15"/>`;
+  // fin + tailplane
+  const fh=yT-ft,lw=Math.min(.09*L,fh*.75);
+  o+=`<path d="M${f(x0+.25*L)},${f(yT+2)} L${f(x0+.075*L)},${f(ft)} L${f(x0+.01*L)},${f(ft)} L${f(x0+.03*L)},${f(yT+.25*H)} Z" style="fill:var(--l1,#1d3fd6)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+  o+=`<use href="#inf" x="${f(x0+.09*L-lw/2)}" y="${f(ft+fh*.45-lw*.27)}" width="${f(lw)}" height="${f(lw*.53)}" style="color:var(--l2,#ff6a3d)"/>`;
+  o+=`<path d="M${f(x0+.22*L)},${f(yT+.42*H)} L${f(x0+.05*L)},${f(yT+.36*H)} L${f(x0-.005*L)},${f(yT+.42*H)} L${f(x0+.12*L)},${f(yT+.6*H)} Z" style="fill:var(--l3,#c9d3f5)"/>`;
+  // body
+  o+=`<clipPath id="${id}"><path d="${body}"/></clipPath><path d="${body}" fill="#fff"/>`;
+  const liv=()=>{const st=lstyle;let g="";
+    if(st==="classic")return`<path d="M${f(x0-20)},${f(bY+.06*H)} Q${f(mid)},${f(bY-.06*H)} ${f(xN+20)},${f(bY-.02*H)} L${f(xN+20)},${f(yB+20)} L${f(x0-20)},${f(yB+20)} Z" style="fill:var(--l1,#1d3fd6)"/><path d="M${f(x0-20)},${f(bY-.01*H)} Q${f(mid)},${f(bY-.13*H)} ${f(xN+20)},${f(bY-.09*H)} L${f(xN+20)},${f(bY-.02*H)} Q${f(mid)},${f(bY-.06*H)} ${f(x0-20)},${f(bY+.06*H)} Z" style="fill:var(--l2,#ff6a3d)"/>`+shim();
+    if(st==="swoosh"){const T=yT-hh-20,c=dy=>[[x0-20,T+dy],[x0+.35*L,yT+.1*H+dy],[x0+.55*L,yB-.15*H+dy],[xN+20,yB-.45*H+dy]].map(q=>f(q[0])+","+f(q[1])),band=(a,b,sty)=>{const A=c(a),B=c(b);return`<path d="M${A[0]} C${A[1]} ${A[2]} ${A[3]} L${B[3]} C${B[2]} ${B[1]} ${B[0]} Z" style="${sty}"/>`};
+      const A=c(0);g+=`<path d="M${A[0]} C${A[1]} ${A[2]} ${A[3]} L${f(xN+20)},${f(yB+20)} L${f(x0-20)},${f(yB+20)} Z" style="fill:var(--l1,#1d3fd6)"/>`;
+      g+=band(-.22*H,-.1*H,"fill:var(--l2,#ff6a3d)")+band(-.32*H,-.27*H,"fill:var(--l2,#ff6a3d);opacity:.55")+band(-.4*H,-.37*H,"fill:var(--l2,#ff6a3d);opacity:.3");
+      return g+shim()}
+    if(st==="ribbon"){const P=L/2.6,A=.2*H,cy=yT+.62*H,w=(ph)=>{let d="";for(let x=x0-20;x<=xN+20;x+=6)d+=(d?" L":"M")+f(x)+","+f(cy+A*Math.sin((x-x0)/P*2*Math.PI+ph));return d};
+      g+=`<path d="M${f(x0-20)},${f(yB-.12*H)} L${f(xN+20)},${f(yB-.12*H)} L${f(xN+20)},${f(yB+20)} L${f(x0-20)},${f(yB+20)} Z" style="fill:var(--l1,#1d3fd6)"/>`;
+      g+=`<path d="${w(0)}" fill="none" style="stroke:var(--l1,#1d3fd6)" stroke-width="${f(.2*H)}" stroke-linecap="round"/>`;
+      g+=`<path d="${w(Math.PI)}" fill="none" style="stroke:var(--l2,#ff6a3d)" stroke-width="${f(.13*H)}"/>`;
+      g+=`<path class="flow" d="${w(Math.PI)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${f(.04*H)}" stroke-dasharray="${f(P*.12)} ${f(P*.5)}" style="--d:${f(P*.62)}px"/>`;
+      return g}
+    if(st==="comet"){const gid=id+"g";g+=`<linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--l1,#1d3fd6)"/><stop offset=".42" style="stop-color:var(--l1,#1d3fd6)"/><stop offset=".8" style="stop-color:var(--l1,#1d3fd6);stop-opacity:0"/></linearGradient><rect x="${f(x0-20)}" y="${f(yT-hh-20)}" width="${f(L+40)}" height="${f(H+hh+40)}" fill="url(#${gid})"/>`;
+      const r=rng(p.id+"c");for(let i=0;i<9;i++){const y=yT+(.12+r()*.8)*H,x=x0+(.4+r()*.32)*L,len=(.12+r()*.22)*L;g+=`<path class="zip" d="M${f(x)},${f(y)} L${f(x-len)},${f(y)}" style="stroke:${i%3?"var(--l2,#ff6a3d)":"#fff"};animation-delay:-${(r()*2).toFixed(2)}s" stroke-width="${f(Math.max(1.5,H*(.025+r()*.03)))}" stroke-linecap="round"/>`}
+      for(let i=0;i<14;i++)g+=`<circle class="blink" style="animation-delay:-${(r()*1.4).toFixed(2)}s" cx="${f(x0+r()*.42*L)}" cy="${f(yT-hh+r()*(H+hh))}" r="${f(Math.max(1,H*.018))}" fill="#fff"/>`;
+      return g+shim()}
+    return g};
+  const shim=()=>`<rect class="shim" x="${f(x0-H*2)}" y="${f(yT-hh-20)}" width="${f(H*1.2)}" height="${f(H+hh+40)}" fill="#fff" opacity=".35" transform="skewX(-25)" style="--sx:${f(L+H*4)}px"/>`;
+  o+=`<g clip-path="url(#${id})">${liv()}</g>`;
+  o+=`<path d="${body}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+  // windows
+  const sp=Math.max(8,H*.2),wr=Math.max(1.8,H*.065);let w="";
+  for(const fr of (p.dd?[.27,.55]:[.4]))for(let x=x0+.2*L;x<xN-nl-.04*L;x+=sp)w+=`<circle cx="${f(x)}" cy="${f(yT+fr*H)}" r="${f(wr)}"/>`;
+  if(p.hump)for(let x=xN-.3*L;x<xN-.13*L;x+=sp)w+=`<circle cx="${f(x)}" cy="${f(yT-hh*.42)}" r="${f(wr)}"/>`;
+  o+=`<g style="fill:var(--l4,#0d1f7a)" stroke="#fff" stroke-width=".8">${w}</g>`;
+  o+=`<rect x="${f(xN-nl-.03*L)}" y="${f(yT+.2*H)}" width="${f(H*.2)}" height="${f(H*.55)}" rx="2" fill="none" style="stroke:var(--l3,#c9d3f5)" stroke-width="1.5"/><rect x="${f(x0+.17*L)}" y="${f(yT+.2*H)}" width="${f(H*.2)}" height="${f(H*.55)}" rx="2" fill="none" style="stroke:var(--l3,#c9d3f5)" stroke-width="1.5"/>`;
+  // cockpit
+  const c0=p.hump?xN-.095*L:xN-nl*.8,c1=p.hump?xN-.062*L:xN-nl*.28,cy=p.hump?yT-hh*.5:yT+(p.dd?.4:.3)*H;
+  if(p.mask)o+=`<path d="M${f(c0-nl*.15)},${f(cy-.05*H)} L${f(c1+nl*.1)},${f(cy+.01*H)} L${f(c1+nl*.04)},${f(cy+.19*H)} L${f(c0-nl*.08)},${f(cy+.17*H)} Z" fill="#0b0b14"/>`;
+  o+=`<path d="M${f(c0)},${f(cy)} L${f(c1)},${f(cy+.04*H)} L${f(c1-nl*.06)},${f(cy+.13*H)} L${f(c0+nl*.03)},${f(cy+.11*H)} Z" style="fill:${p.mask?"#5b6bb8":"var(--l4,#0d1f7a)"}"/>`;
+  o+=`<text x="${f(x0+.65*L)}" y="${f(lstyle==="swoosh"?yB-.12*H:lstyle==="ribbon"?yT+.3*H:bY+(yB-bY)*.62)}" font-family="Unbounded,sans-serif" font-weight="800" font-size="${f(Math.max(8,H*.22))}" style="fill:${lstyle==="ribbon"||lstyle==="comet"?"var(--l1,#1d3fd6)":"#fff"}">infinity</text>`;
+  // gear
+  const wLE=xN-.42*L,rr=H>55?.6*k:.4*k,gear=(gx,n)=>{let g=`<path d="M${f(gx)},${f(yB-3)} L${f(gx)},${f(G-rr)}" stroke="#5a6386" stroke-width="${f(rr*.5)}"/>`;for(let i=0;i<n;i++)g+=`<circle cx="${f(gx+(i-(n-1)/2)*rr*2.15)}" cy="${f(G-rr)}" r="${f(rr)}" fill="#1b1b24"/>`;return g};
+  if(mode!=="hero")o+=gear(xN-nl-.015*L,1)+gear(wLE-.14*L,p.wheels)+(p.dd?gear(wLE-.08*L,2):"");
+  // wing
+  o+=`<path d="M${f(wLE)},${f(yB-.32*H)} L${f(wLE-.25*L)},${f(yB-.36*H)} L${f(wLE-.3*L)},${f(yB-.24*H)} L${f(wLE-.15*L)},${f(yB+.18*H)} L${f(wLE-.1*L)},${f(yB+.18*H)} Z" style="fill:var(--l3,#c9d3f5)"/>`;
+  // engines
+  const N=p.nac*k,eng=(fr,cyE,sc)=>{const n=N*sc,len=n*2.1,r=fr-len;let e=`<path d="M${f(r+len*.25)},${f(cyE-n*.45)} L${f(r+len*.75)},${f(cyE-n*.45)} L${f(r+len*.6)},${f(cyE-n*.95)} L${f(r+len*.05)},${f(cyE-n*.9)} Z" style="fill:var(--l3,#c9d3f5)"/>`;
+    e+=`<path d="M${f(r)},${f(cyE-n*.25)} L${f(r-n*.35)},${f(cyE)} L${f(r)},${f(cyE+n*.25)} Z" fill="#9aa3b8"/>`;
+    if(p.chev){let z=`M${f(r)},${f(cyE-n*.42)}`;for(let i=1;i<=8;i++)z+=` L${f(r-(i%2?n*.12:0))},${f(cyE-n*.42+i*n*.84/8)}`;e+=`<path d="${z} Z" style="fill:var(--l1,#1d3fd6)"/>`}
+    e+=`<rect x="${f(r)}" y="${f(cyE-n/2)}" width="${f(len)}" height="${f(n)}" rx="${f(n/2)}" style="fill:var(--l1,#1d3fd6)"/><rect x="${f(r+n*.3)}" y="${f(cyE+n*.02)}" width="${f(len-n*.6)}" height="${f(n*.14)}" style="fill:var(--l2,#ff6a3d)"/><ellipse cx="${f(fr)}" cy="${f(cyE)}" rx="${f(n*.12)}" ry="${f(n*.47)}" style="fill:var(--l4,#0d1f7a)"/>`;return e};
+  const ce=Math.min(yB+N*.05,G-.45*k-N/2);
+  o+=eng(wLE+.04*L,ce,1);
+  if(p.eng===4)o+=eng(wLE-.07*L,ce-N*.1,.95);
+  // lights
+  o+=`<circle class="blink r" cx="${f(x0+.5*L)}" cy="${f(yT-(p.hump?0:1))}" r="3" fill="#ff2d2d"/><circle class="blink" cx="${f(x0+.012*L)}" cy="${f(ft+2)}" r="3.5" fill="#fff"/>`;
+  if(!mode){const px=xN-nl+30;o+=`<g style="stroke:var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="${f(px)}" cy="${G-17}" r="2.6" style="fill:var(--ink)"/><path d="M${f(px)},${G-14} L${f(px)},${G-6} M${f(px)},${G-6} L${f(px-3)},${G} M${f(px)},${G-6} L${f(px+3)},${G} M${f(px-4)},${G-11} L${f(px+4)},${G-11}"/></g>`;
+    o+=`<path d="M10,${G} L990,${G}" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="6 6"/><g style="fill:var(--soft)" font-family="Inter,sans-serif" font-size="13"><path d="M20,18 L130,18 M20,13 L20,23 M130,13 L130,23" style="stroke:var(--soft)" stroke-width="2"/><text x="20" y="40">10 m</text><text x="980" y="40" text-anchor="end">person for scale: 1.8 m</text></g>`;}
+  const vy=mode?ft-8:0;
+  return`<svg viewBox="0 ${f(vy)} ${mode?f(xN+20):1000} ${f(300-vy)}" ${mode==="line"?`style="width:${(xN+20)/((76.3*11)+60)*100}%"`:""} role="img" aria-label="${p.mk} ${p.name} in Infinity paint" class="${cls||"jet-in"}">${o}</svg>`;
+}
+let fsel="b787";
+function fleetUI(){
+  const btn=p=>`<button data-j="${p.id}" aria-pressed="${fsel===p.id}">${p.name.replace(" Intercontinental","").replace(" Dreamliner","")}</button>`;
+  $("#ftabs").innerHTML=["Boeing","Airbus"].map(m=>`<div class="grp"><span>${m}</span>${FLEET.filter(p=>p.mk===m).map(btn).join("")}</div>`).join("")+`<button id="lineup" aria-pressed="${fsel==="all"}">Line them all up</button>`;
+  if(fsel==="all"){
+    $("#stage").innerHTML=`<div class="lineup">${[...FLEET].sort((a,b)=>a.L-b.L).map((p,i)=>`<button data-j="${p.id}" style="--i:${i}">${jet(p,"line")}<b>${p.mk} ${p.name}</b> <small>${p.L} m long · ${p.seats} seats</small></button>`).join("")}</div>`;
+    $("#finfo").innerHTML=`<div><span class="mk">The whole family</span><h3>From the 39 m A220 to the 76 m 747</h3><p>All eight types side by side, drawn to the same scale. Tap any plane to meet it.</p></div><div><p class="use">The 747 is the longest, but the A380 is the tallest and heaviest, with a wingspan almost 80 m wide.</p></div>`;
+    $("#specs").innerHTML=[["73","jets in the fleet"],["8","different types"],["5","jets with four engines"],["16,852","seats across the fleet"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+    return}
+  const p=AC(fsel);
+  $("#stage").innerHTML=jet(p);
+  $("#finfo").innerHTML=`<div><span class="mk">${p.mk} · "${p.nick}"</span><h3>${p.name}</h3><p>${p.fact}</p></div><div><p class="use"><b style="color:var(--ink)">Where it flies for us:</b> ${p.use}.</p><p class="use"><b style="color:var(--ink)">Engines:</b> ${p.engName}</p></div>`;
+  $("#specs").innerHTML=[[p.L+" m","long"],[p.span+" m","wingspan"],[p.range.toLocaleString()+" km","range"],[p.seats,"seats in Infinity's layout"],[p.eng,"engines"],[p.count,"in our fleet"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+}
+$("#ftabs").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;fsel=t.id==="lineup"?"all":t.dataset.j;fleetUI()});
+$("#stage").addEventListener("click",e=>{const t=e.target.closest("button[data-j]");if(!t)return;fsel=t.dataset.j;fleetUI();$("#ftabs").scrollIntoView({block:"nearest"})});
+fleetUI();
+$("#designs").innerHTML='<span>Design</span>'+DESIGNS.map(([k,n])=>`<button data-d="${k}" aria-pressed="${k===lstyle}"><i class="dz dz-${k}"></i>${n}</button>`).join("");
+$("#designs").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;lstyle=t.dataset.d;SFX.ding();$("#designs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));fleetUI();hero()});
+hero();
+
+function flights(from,to,date){
+  const r=rng(from+to+date),d=dist(from,to),pool=(d<2000?["a220","b737"]:d<5000?["b737","a321"]:d<10000?["b787","a350","b777","a380"]:["a350","b787","b777","b747","a380"]).filter(id=>AC(id).range>=d*1.05).concat(d>14000?["a350"]:[]),t=Math.round((d/850*60+35)/5)*5,base=Math.round(59+d*0.085);
+  return [6,12,19].map((h,i)=>{const dep=h*60+Math.floor(r()*12)*5;const ac=pool[Math.floor(r()*pool.length)];return{id:from+to+date+i,no:"IA "+(100+hash(from+to)%700+i*2),dep,arr:dep+t,dur:t,fare:Math.round(base*(0.85+r()*0.4)),ac,gate:"ABCD"[Math.floor(r()*4)]+(1+Math.floor(r()*30))}});
+}
+const rowCls=r=>r<=4?"suite":r<=8?"plus":"main";
+function taken(fid){const r=rng("seats"+fid),s=new Set();for(let row=1;row<=30;row++)for(const l of (row<=4?"AF":"ABCDEF"))if(r()<0.38)s.add(row+l);return s}
+
+let S={step:0,q:null,fi:null,seats:[],names:[],done:null};
+const KEY="infinity-bookings-v1";let mem=[];try{mem=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const localSeed=JSON.parse(JSON.stringify(mem));
+let sdb=null,synced=false;const wq={};
+const cpy=o=>JSON.parse(JSON.stringify(o));
+const load=()=>cpy(mem);
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
+function dbQ(path,data){if(!sdb)return;wq[path]=(wq[path]||Promise.resolve()).then(()=>data?sdb.doc(path).set(data):sdb.doc(path).delete()).catch(()=>syncState(false))}
+function saveAll(all){const prev=new Map(mem.map(b=>[b.code,JSON.stringify(b)])),next=new Set();
+  all.forEach(b=>{if(!b.t)b.t=Date.now();next.add(b.code);if(prev.get(b.code)!==JSON.stringify(b))dbQ("bookings/"+b.code,cpy(b))});
+  prev.forEach((v,k)=>{if(!next.has(k))dbQ("bookings/"+k,null)});mem=cpy(all);persist()}
+const save=b=>{const all=load().filter(x=>x.code!==b.code);b.t=Date.now();all.unshift(b);saveAll(all)};
+function syncState(on){synced=on;document.querySelectorAll("[data-sync]").forEach(e=>{e.textContent=on?"Synced across devices":"This device only";e.classList.toggle("on",on)})}
+
+// search form
+const opts=AP.map(a=>`<option value="${a[0]}">${a[1]} (${a[0]})</option>`).join("");
+$("#from").innerHTML=opts;$("#to").innerHTML=opts;
+$("#from").value="LAX";$("#to").value="NRT";
+const wk=new Date();wk.setDate(wk.getDate()+7);$("#date").value=localISO(wk);$("#date").min=localISO(new Date());
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function search(q){S={step:1,q,fi:null,seats:[],names:[],done:null};render();
+  SFX.takeoff();const fy=$("#flyer");if(RM){$("#book").scrollIntoView();return}
+  fy.classList.remove("roll");fy.classList.add("go");setTimeout(()=>{$("#book").scrollIntoView();setTimeout(()=>fy.classList.remove("go"),600)},750)}
+$("#sform").addEventListener("submit",e=>{e.preventDefault();
+  const q={from:$("#from").value,to:$("#to").value,date:$("#date").value||localISO(wk),pax:+$("#pax").value,cls:$("#cls").value};
+  if(q.from===q.to){S={...S,step:0,err:"Pick two different cities."};render();$("#book").scrollIntoView();return}
+  search(q)});
+function fillForm(q){$("#from").value=q.from;$("#to").value=q.to;$("#date").value=q.date;$("#pax").value=q.pax;$("#cls").value=q.cls}
+
+// booking flow
+const STEPS=["Flights","Seats","Passengers","Boarding passes"];
+function render(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<li class="${S.step===i+1?"on":S.step>i+1?"done":""}">${i+1}. ${s}</li>`).join("");
+  const F=$("#flow"),q=S.q;
+  if(!S.step){
+    F.innerHTML=`${S.err?`<p class="err">${S.err}</p>`:""}<h3>Where to?</h3><p class="note" style="font-size:15px">Use the search at the top, or start from a favourite route:</p><div class="pop">${[["LAX","NRT"],["LAX","HNL"],["SFO","LHR"],["JFK","CDG"],["SEA","KEF"],["LAX","SYD"]].map(([a,b])=>`<button data-r="${a}-${b}">${ap(a)[1]} → ${ap(b)[1]}</button>`).join("")}</div>`;
+    S.err=null;return;
+  }
+  const head=`<p style="margin:0 0 16px"><b style="font-family:var(--disp)">${ap(q.from)[1]} → ${ap(q.to)[1]}</b> · ${nice(q.date)} · ${q.pax} traveler${q.pax>1?"s":""} · ${CLS[q.cls].name}</p>`;
+  const fl=flights(q.from,q.to,q.date);
+  if(S.step===1){
+    F.innerHTML=head+fl.map((f,i)=>`<div class="fl"><div><div class="times">${hm(f.dep)}<span class="line">${loopIcon}</span>${hm(f.arr)}${f.arr>=1440?`<sup style="font-size:13px;color:var(--coral)">+${f.arr/1440|0}</sup>`:""}</div><div class="meta">${f.no} · ${dur(f.dur)} nonstop · ${Math.round(dist(q.from,q.to)).toLocaleString()} km · ${AC(f.ac).mk} ${AC(f.ac).name}</div></div><div class="price"><b>${money(Math.round(f.fare*CLS[q.cls].m)*q.pax)}</b><span class="note">total, ${CLS[q.cls].name}</span><br><button class="btn" style="margin-top:8px" data-f="${i}">Select</button></div></div>`).join("")+`<p class="note">Times are local to each airport.</p>`;
+    return;
+  }
+  const f=fl[S.fi],tk=taken(f.id);
+  if(S.step===2){
+    let rows="";
+    for(let r=1;r<=30;r++){
+      const c=rowCls(r);
+      if(r===5||r===9)rows+=`<div class="gap"></div>`;
+      const seat=l=>{const id=r+l,t=tk.has(id),off=c!==q.cls,sel=S.seats.includes(id);return`<button class="seat ${c}${t?" taken":""}${off&&!t?" off":""}${sel?" sel":""}" data-s="${id}" ${t||off?"disabled":""} aria-label="Seat ${id}${t?", taken":""}">${t?"":l}</button>`};
+      rows+=c==="suite"?`<div class="srow"><div style="grid-column:1/4">${seat("A")}</div><span class="n">${r}</span><div style="grid-column:5/8">${seat("F")}</div></div>`
+        :`<div class="srow">${[..."ABC"].map(seat).join("")}<span class="n">${r}</span>${[..."DEF"].map(seat).join("")}</div>`;
+    }
+    F.innerHTML=head+`<div class="cabinwrap"><div class="fuse">${rows}</div><div class="side"><h3>Pick ${q.pax} seat${q.pax>1?"s":""}</h3><p class="note" style="font-size:14px">${f.no} · ${hm(f.dep)} departure on a ${AC(f.ac).mk} ${AC(f.ac).name}. You can choose seats in ${CLS[q.cls].name} (rows ${q.cls==="suite"?"1–4":q.cls==="plus"?"5–8":"9–30"}).</p><div class="legend"><div><span style="background:var(--deep)"></span>Infinity Suite</div><div><span style="background:#4a6cf0"></span>Horizon Plus</div><div><span style="background:#8fa3ee"></span>Main Cabin</div><div><span style="background:var(--coral)"></span>Your pick</div><div><span style="background:var(--line)"></span>Taken</div></div><p style="font-weight:700">Chosen: ${S.seats.join(", ")||"none yet"}</p><div class="row"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="3" ${S.seats.length===q.pax?"":"disabled"}>Continue</button></div></div></div>`;
+    return;
+  }
+  if(S.step===3){
+    const total=Math.round(f.fare*CLS[q.cls].m)*q.pax;
+    F.innerHTML=head+`<p>${f.no}, ${hm(f.dep)} → ${hm(f.arr)} · seats ${S.seats.join(", ")}</p>`+S.seats.map((s,i)=>{const n=S.names[i]||{};return`<div class="field"><label>Traveler ${i+1} first name (seat ${s})<input id="p${i}f" data-n="${i}" data-k="f" value="${esc(n.f||"")}" autocomplete="off"></label><label>Last name<input id="p${i}l" data-n="${i}" data-k="l" value="${esc(n.l||"")}" autocomplete="off"></label></div>`}).join("")+`<p style="font-size:20px">Total <b style="font-family:var(--disp)">${money(total)}</b> <span class="note">· pretend money, nothing is charged</span></p><p class="err" id="nerr"></p><div class="row"><button class="btn ghost" data-go="2">Back</button><button class="btn" id="confirm">Confirm booking</button></div>`;
+    return;
+  }
+  if(S.step===4&&S.done){F.innerHTML=`<h3>You're booked! Code <span style="color:var(--coral)">${esc(S.done.code)}</span></h3><p class="note" style="font-size:15px">Find it again under My trips with the code and a last name. You can cancel there too.</p>`+passes(S.done)+`<div class="row"><button class="btn ghost" data-new>Book another flight</button></div>`}
+}
+const BA="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ|";
+function bcWidths(txt){const ix=[...txt.toUpperCase()].map(c=>Math.max(0,BA.indexOf(c)));ix.push(ix.reduce((a,b)=>a+b,0)%BA.length);const w=[4,4];ix.forEach(n=>{for(let k=5;k>=0;k--)w.push(n>>k&1?3:1)});return w.concat([4,4])}
+function bcRead(ws){if(ws.length<16||ws[0]!==4||ws[1]!==4||ws.at(-1)!==4||ws.at(-2)!==4)return null;const inner=ws.slice(2,-2);if(inner.length%6)return null;const ix=[];for(let i=0;i<inner.length;i+=6){let n=0;for(let k=0;k<6;k++)n=n*2+(inner[i+k]===3?1:0);if(n>=BA.length)return null;ix.push(n)}const ck=ix.pop();if(ix.reduce((a,b)=>a+b,0)%BA.length!==ck)return null;return ix.map(n=>BA[n]).join("")}
+function barcode(txt){let x=2,b="";for(const w of bcWidths(txt)){b+=`<rect class="b" x="${x}" y="0" width="${w}" height="40"/>`;x+=w+1.6}return`<svg class="bc" viewBox="0 0 ${(x+2).toFixed(1)} 40" width="100%" height="40" preserveAspectRatio="none" fill="#0b1230" data-txt="${esc(txt)}">${b}</svg>`}
+function passes(b){
+  return`<p class="note" style="font-size:14px;margin:16px 0 0">Show the barcode on your phone at the gate, or pick up a printed boarding pass from the Infinity desk.</p><div class="passes">${b.pax.map(p=>{const row=parseInt(p.seat),zone=b.cls==="suite"?1:b.cls==="plus"?2:row>=20?3:4;return`<div class="bp"><div class="main"><div class="top"><span>${loopIcon}INFINITY AIRLINE</span><span>${esc(CLS[b.cls].name)}</span></div><div class="route">${esc(b.from)}${loopIcon}${esc(b.to)}</div><div class="cities"><span>${esc(ap(b.from)[1])}</span><span>${b.ac?esc(AC(b.ac).mk+" "+AC(b.ac).name):""}</span><span>${esc(ap(b.to)[1])}</span></div><dl><div><dt>Passenger</dt><dd>${esc((p.l+", "+p.f).toUpperCase())}</dd></div><div><dt>Flight</dt><dd>${esc(b.no)}</dd></div><div><dt>Date</dt><dd>${esc(new Date(b.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}</dd></div><div><dt>Departs</dt><dd>${hm(b.dep)}</dd></div></dl><div class="bpbar">${barcode(b.code+"|"+p.seat)}</div></div><div class="stub"><span>Seat</span><b>${esc(p.seat)}</b><span>Gate ${esc(b.gate)} · Zone ${zone}</span><span>Boards ${hm(b.dep-40)}</span><span style="font-size:11px">${esc(b.code)}|${esc(p.seat)} · not a real ticket</span><button class="bigb" data-bigbc="${esc(b.code+"|"+p.seat)}">Show barcode big</button></div></div>`}).join("")}</div>`;
+}
+$("#flow").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.r){const[a,b]=t.dataset.r.split("-");const q={from:a,to:b,date:$("#date").value||localISO(wk),pax:+$("#pax").value,cls:$("#cls").value};fillForm(q);search(q);return}
+  if(t.dataset.f){S.fi=+t.dataset.f;S.seats=[];S.step=2;render();return}
+  if(t.dataset.s){SFX.pop();const s=t.dataset.s,i=S.seats.indexOf(s);if(i>=0)S.seats.splice(i,1);else{if(S.seats.length>=S.q.pax)S.seats.shift();S.seats.push(s)}S.seats.sort((x,y)=>parseInt(x)-parseInt(y)||x.localeCompare(y));render();return}
+  if(t.dataset.go){S.step=+t.dataset.go;render();$("#book").scrollIntoView();return}
+  if(t.id==="confirm"){
+    const q=S.q,names=S.seats.map((s,i)=>({f:(S.names[i]?.f||"").trim(),l:(S.names[i]?.l||"").trim(),seat:s}));
+    if(names.some(n=>!n.f||!n.l)){SFX.err();$("#nerr").textContent="Add a first and last name for every traveler.";return}
+    const f=flights(q.from,q.to,q.date)[S.fi],L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let code="";for(let i=0;i<6;i++)code+=L[Math.floor(Math.random()*L.length)];
+    const b={code,from:q.from,to:q.to,date:q.date,cls:q.cls,no:f.no,dep:f.dep,gate:f.gate,ac:f.ac,pax:names,total:Math.round(f.fare*CLS[q.cls].m)*q.pax};
+    save(b);S.done=b;S.step=4;render();trips();$("#book").scrollIntoView();confetti();SFX.chime();setTimeout(SFX.fan,900);return}
+  if("new" in t.dataset){S={step:0,q:null,fi:null,seats:[],names:[],done:null};render();$("#top").scrollIntoView()}
+});
+$("#flow").addEventListener("input",e=>{const i=e.target.dataset.n;if(i==null)return;S.names[i]={...(S.names[i]||{}),[e.target.dataset.k]:e.target.value}});
+
+// my trips
+function trips(){const all=load();$("#tlist").innerHTML=all.length?`<h3>Your trips</h3>`+all.map(b=>`<button data-c="${esc(b.code)}"><span><b>${esc(b.from)} → ${esc(b.to)}</b> · ${esc(nice(b.date))} · ${esc(b.no)}</span><span>${esc(b.code)} · ${b.pax.length} traveler${b.pax.length>1?"s":""}</span></button>`).join(""):""}
+let tArm=null,tShown=null,tMsg="";
+const tripGone=b=>Date.now()>new Date(b.date+"T"+hm(b.dep)).getTime();
+function showTrip(b,msg){tShown=b.code;if(msg!==undefined)tMsg=msg;msg=tMsg;const gone=tripGone(b),share=Math.round((b.total||0)/b.pax.length),canX=b.pax.filter(p=>p.st!=="boarded");
+  const btn=(key,label)=>`<button class="btn ${tArm===key?"":"ghost"}" data-tcx="${esc(key)}">${tArm===key?"Tap again to confirm":label}</button>`;
+  $("#lout").innerHTML=`<h3 style="margin-top:24px">${esc(b.code)}: ${esc(ap(b.from)[1])} → ${esc(ap(b.to)[1])}, ${esc(nice(b.date))}</h3><p class="note">Paid ${money(b.total||0)} (pretend)</p>${msg?`<p class="okmsg">${esc(msg)}</p>`:""}`+passes(b)+
+  `<div class="cxbox"><h3>Cancel this trip</h3>${gone?`<p class="note" style="font-size:15px">This flight has already left, so it can't be cancelled.</p>`:!canX.length?`<p class="note" style="font-size:15px">Everyone on this booking is already on board, so it can't be cancelled.</p>`:
+   `<p class="note" style="font-size:15px">Plans changed? Cancel any time before the flight leaves and get the full fare back: ${money(share)} per traveler (pretend money).${canX.length<b.pax.length?" Travelers already on board can't be cancelled.":""}</p><div class="row" style="margin-top:12px">${b.pax.length>1?b.pax.map((p,i)=>p.st==="boarded"?"":btn(b.code+"|"+i,"Cancel "+p.f+" only")).join(""):""}${canX.length===b.pax.length?btn(b.code+"|all",b.pax.length>1?"Cancel the whole trip":"Cancel this flight"):""}</div>`}</div>`}
+function cancelTrip(key){const[code,w]=key.split("|"),all=load(),b=all.find(x=>x.code===code);if(!b)return;const share=Math.round((b.total||0)/b.pax.length);
+  if(tripGone(b)){SFX.err();showTrip(b);return}
+  if(w==="all"){if(b.pax.some(p=>p.st==="boarded")){SFX.err();showTrip(b);return}saveAll(all.filter(x=>x.code!==code));tArm=null;tShown=null;SFX.whoosh();
+    $("#lout").innerHTML=`<p class="okmsg" style="margin-top:24px">Booking ${esc(code)} is cancelled. ${money(b.total||0)} is on its way back to you (pretend money). We hope to fly you another time.</p>`;trips();refreshAll();return}
+  const i=+w,p=b.pax[i];if(!p||p.st==="boarded"){SFX.err();showTrip(b);return}
+  b.pax.splice(i,1);b.total=(b.total||0)-share;saveAll(all);tArm=null;SFX.whoosh();showTrip(b,`${p.f} ${p.l} is cancelled. ${money(share)} is on its way back (pretend money).`);trips();refreshAll()}
+$("#lout").addEventListener("click",e=>{const t=e.target.closest("[data-tcx]");if(!t)return;const k=t.dataset.tcx;if(tArm!==k){tArm=k;SFX.warn();const b=load().find(x=>x.code===k.split("|")[0]);if(b)showTrip(b,"");return}cancelTrip(k)});
+$("#tlist").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const b=load().find(x=>x.code===t.dataset.c);tArm=null;if(b)showTrip(b,"")});
+$("#lform").addEventListener("submit",e=>{e.preventDefault();const c=$("#lcode").value.trim().toUpperCase(),n=$("#lname").value.trim().toLowerCase();const b=load().find(x=>x.code===c&&x.pax.some(p=>p.l.toLowerCase()===n));if(b){SFX.ding();tArm=null;showTrip(b,"")}else{SFX.err();$("#lout").innerHTML=`<p class="err" style="margin-top:16px">No trip with that code and last name in this browser.</p>`}});
+
+// departures board
+const DEST=["SFO","SEA","JFK","ORD","HNL","MEX","GRU","KEF","LHR","CDG","DXB","NRT","SYD","SIN"];
+const OKEY="infinity-ops-v1";let ops={};try{ops=JSON.parse(localStorage.getItem(OKEY))||{}}catch{}
+let opsPrev=JSON.parse(JSON.stringify(ops));
+const saveOps=()=>{try{localStorage.setItem(OKEY,JSON.stringify(ops))}catch{}const ks=new Set([...Object.keys(ops),...Object.keys(opsPrev)]);ks.forEach(k=>{if(JSON.stringify(ops[k])!==JSON.stringify(opsPrev[k]))dbQ("ops/"+k,ops[k]===undefined?null:{k,v:cpy(ops[k])})});opsPrev=cpy(ops)};
+const OPSL={ontime:["On time","ok"],boarding:["Boarding","bd"],final:["Final call","bd"],delayed:["Delayed","dl"],cancelled:["Cancelled","cx"],departed:["Departed","gone"]};
+let fk=0;const flap=t=>[...t].map(ch=>`<i style="animation-delay:${(fk++%40)*25}ms">${ch===" "?"&nbsp;":esc(ch)}</i>`).join("");
+function board(){fk=0;
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),today=localISO(now);
+  let list=[];for(const d of DEST)for(const f of flights("LAX",d,today)){let diff=f.dep-nm;if(diff<-45)diff+=1440;const delayed=rng(f.id+"d")()<.15;list.push({...f,d,diff,delayed})}
+  list.sort((a,b)=>a.diff-b.diff);list=list.slice(0,9);
+  $("#fids").innerHTML=`<div class="r h"><span>Time</span><span class="x">Flight</span><span>Destination</span><span class="x">Gate</span><span>Status</span></div>`+list.map(f=>{let s,c;const ov=ops[f.id];if(ov&&ov.st){[s,c]=OPSL[ov.st];if(ov.st==="delayed")s="Delayed · "+hm(f.dep+30)}else if(f.diff<-10){s="Departed";c="gone"}else if(f.diff<=35){s=f.diff<=0?"Final call":"Boarding";c="bd"}else if(f.delayed){s="Delayed · "+hm(f.dep+25);c="dl"}else{s="On time";c="ok"}return`<div class="r"><span class="t">${flap(hm(f.dep))}</span><span class="x">${flap(f.no)}</span><span>${flap(ap(f.d)[1])}</span><span class="x">${flap(ops[f.id]?.gate||f.gate)}</span><span class="st ${c}">${flap(s)}</span></div>`}).join("");
+}
+board();setInterval(board,60000);
+
+// plane specs, cabins, menu, tiers
+
+$("#cab").innerHTML=[["main","from $89",["Three-across seats with 31-inch pitch","Free Wi-Fi for messages","Hot meal on flights over 3 hours","One carry-on and one personal item"]],["plus","from $142",["Rows 5–8, 36-inch pitch","Priority boarding, zone 2","Free checked bag","Upgraded meal and a drink from the bar"]],["suite","from $303",["Rows 1–4: just eight private pods with doors","Lie-flat bed, duvet and pillow menu","Chef's tasting menu, any time","Lounge access and boarding first"]]].map(([k,p,l])=>`<article style="--c:${CLS[k].c}"><h3>${CLS[k].name}</h3><div class="p">${p}</div><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+$("#menu").innerHTML=[["Breakfast","Coral-sun shakshuka · Blueberry loop pancakes · Cold brew with oat milk"],["Lunch & dinner","Miso-glazed salmon rice bowl · Wild mushroom orzo · Lemon olive-oil cake"],["Snacks & bar","Infinity trail mix · Midnight hot chocolate · Free refills, forever"]].map(([h,t])=>`<div><h3>${h}</h3>${t.split(" · ").map(x=>`<p>${x}</p>`).join("")}</div>`).join("");
+$("#tiers").innerHTML=[["Blue","0 miles","Join free · earn on every flight","#8fa3ee",8],["Silver","25,000 miles","Free seat choice · priority check-in","#9aa3b8",30],["Gold","60,000 miles","Lounge access · free upgrades when there's room","#e3a52b",62],["∞ Infinite","120,000 miles","Every perk, forever: status never expires","#ff6a3d",100]].map(([n,m,p,c,w])=>`<div class="tier"><h3>${n}<small>${m}</small></h3><div><div class="b" style="background:${c};width:${w}%;min-width:max-content">${p}</div></div></div>`).join("");
+
+// fun bits
+$("#flyer").addEventListener("click",()=>{const fy=$("#flyer");if(fy.classList.contains("go"))return;SFX.whoosh();fy.classList.remove("roll");void fy.offsetWidth;fy.classList.add("roll")});
+$("#flyer").addEventListener("animationend",e=>{if(e.animationName==="roll")e.currentTarget.classList.remove("roll")});
+const WORDS=["forever.","Tokyo.","Mondays.","the moon.","Reykjavík.","bedtime.","Sydney.","infinity."];let wi=0;
+if(!RM)setInterval(()=>{const r=$("#rot");wi=(wi+1)%WORDS.length;r.textContent=WORDS[wi];r.classList.remove("swap");void r.offsetWidth;r.classList.add("swap")},2200);
+// ticker deals
+{const deals=DEST.map(d=>{const f=flights("LAX",d,localISO(wk));return{d,p:Math.min(...f.map(x=>x.fare))}});
+ const one=deals.map(x=>`<button data-to="${x.d}">✦ Los Angeles → ${ap(x.d)[1]} <b>from ${money(x.p)}</b></button>`).join("");
+ $("#tk").innerHTML=one+one.replace(/<button/g,'<button tabindex="-1" aria-hidden="true"');
+ $("#tk").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const q={from:"LAX",to:t.dataset.to,date:localISO(wk),pax:+$("#pax").value,cls:$("#cls").value};fillForm(q);search(q)})}
+// route map
+{const X=lon=>((lon-80+360)%360)/360*1000,Y=lat=>(75-lat)/125*480;
+ let dots="";for(let x=10;x<1000;x+=22)for(let y=10;y<480;y+=22)dots+=`<circle cx="${x}" cy="${y}" r="1.3"/>`;
+ const L=ap("LAX"),lx=X(L[3]),ly=Y(L[2]);let arcs="",cities="";
+ AP.forEach((a,i)=>{const x=X(a[3]),y=Y(a[2]);
+   if(a[0]!=="LAX"){const mx=(lx+x)/2,my=(ly+y)/2-Math.abs(x-lx)*0.28-20,d=`M${lx.toFixed(1)},${ly.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`,len=Math.round(Math.hypot(x-lx,y-ly)*1.4+60),dur=(6+(hash(a[0])%7)).toFixed(1);
+     arcs+=`<path class="arc" d="${d}" style="--len:${len};animation-delay:${(i*0.08).toFixed(2)}s"/><g><use href="#inf" x="-9" y="-5" width="18" height="10" style="color:#fff"/><animateMotion dur="${dur}s" begin="${(i*0.3).toFixed(1)}s" repeatCount="indefinite" path="${d}" rotate="auto"/></g>`}
+   const O={LHR:[-10,-4,1],CDG:[10,12],ORD:[-10,-6,1],JFK:[10,14],SFO:[-10,2,1],SEA:[-10,-2,1],LAX:[12,14]}[a[0]]||(x>880?[-10,4,1]:[10,4]);cities+=`<g class="city" tabindex="0" role="button" data-to="${a[0]}" aria-label="${a[1]}"><circle class="h" cx="${x}" cy="${y}" r="6"/><circle class="d" cx="${x}" cy="${y}" r="${a[0]==="LAX"?8:5}"/><text x="${x+O[0]}" y="${y+O[1]}" text-anchor="${O[2]?"end":"start"}">${a[1]}</text></g>`});
+ $("#mapsvg").innerHTML=`<g fill="#ffffff22">${dots}</g>${arcs}${cities}`;
+ const go=t=>{const c=t.closest(".city");if(!c||c.dataset.to==="LAX")return;const q={from:"LAX",to:c.dataset.to,date:$("#date").value||localISO(wk),pax:+$("#pax").value,cls:$("#cls").value};fillForm(q);search(q)};
+ $("#mapsvg").addEventListener("click",e=>go(e.target));
+ $("#mapsvg").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e.target)}})}
+// paint jobs
+{const P=[["Classic","#1d3fd6","#ff6a3d","#c9d3f5","#0d1f7a"],["Sunset","#ff6a3d","#ffd34d","#ffd2c2","#7a1f3d"],["Bubblegum","#ff5fa2","#1d3fd6","#ffd1e6","#1d3fd6"],["Midnight","#0b1230","#ffd34d","#3a4380","#ffd34d"],["Lagoon","#0aa5c2","#ff6a3d","#c4f1f9","#064b63"]];
+ const set=i=>{const g=$("#plgrid");["--l1","--l2","--l3","--l4"].forEach((k,j)=>g.style.setProperty(k,P[i][j+1]));$("#paints").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));const l=$("#livery");l.classList.remove("flash");void l.offsetWidth;l.classList.add("flash")};
+ $("#paints").innerHTML=P.map((p,i)=>`<button aria-pressed="${i===0}" data-p="${i}"><i style="background:linear-gradient(135deg,${p[1]} 50%,${p[2]} 50%)"></i>${p[0]}</button>`).join("");
+ $("#paints").addEventListener("click",e=>{const t=e.target.closest("button");if(t){SFX.ding();set(+t.dataset.p)}})}
+function confetti(){if(RM)return;const C=["#ff6a3d","#ffd34d","#1d3fd6","#8fa3ee","#ff5fa2","#fff"];for(let i=0;i<110;i++){const d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=C[i%C.length];d.style.setProperty("--r",(Math.random()*1440-720)+"deg");d.style.animationDuration=(2+Math.random()*2)+"s";d.style.animationDelay=Math.random()*0.5+"s";if(i%3===0)d.style.borderRadius="50%";document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+// scroll reveal
+if(!RM&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll("section h2,section .lede,.cab article,.tier,.specs div,.bk>div,.menu div,.livery,.paints,.fids,.tl").forEach(el=>{const i=[...el.parentNode.children].indexOf(el);el.classList.add("rv");el.style.transitionDelay=Math.min(i,6)*70+"ms";io.observe(el)});
+ io.observe($("#mapbox"))}else $("#mapbox").classList.add("in");
+
+// ---------- staff screen ----------
+const STABS=[["gate","Gate agent"],["flights","Today's flights"],["pax","Passengers"],["fleet","Fleet"],["crew","Crew"],["nums","Numbers"]];
+let stab="gate",cxArm=null,clkT=null;
+
+const todays=()=>{const t=localISO(new Date());return DEST.flatMap(d=>flights("LAX",d,t).map(f=>({...f,d}))).sort((a,b)=>a.dep-b.dep)};
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+function autoSt(f){const o=ops[f.id];if(o&&o.st)return o.st;const df=f.dep-nowM();return df<-10?"departed":df<=35?"boarding":rng(f.id+"d")()<.15?"delayed":"ontime"}
+const PST={booked:["Booked","c-gone"],checked:["Checked in","c-in"],boarded:["Boarded","c-ok"]};
+const NAMES=["Maya Chen","Leo Park","Ana Souza","Sam Patel","Noor Haddad","Jonas Berg","Ivy Okafor","Kai Tanaka","Lucia Romero","Theo Martin","Zara Ali","Ben Cohen","Rosa Diaz","Omar Farouk","Elsa Lind","Ravi Nair","Chloe Dubois","Finn Murphy","Aiko Sato","Mateo Ruiz"];
+function openStaff(){const el=$("#staff");if(!el.hidden){renderStaff();return}el.hidden=false;document.body.style.overflow="hidden";SFX.chime();renderStaff();tickClk();clkT=setInterval(tickClk,1000)}
+function closeStaff(){$("#staff").hidden=true;document.body.style.overflow="";clearInterval(clkT);closePview();if(location.hash==="#staff"||location.hash==="#gate")history.replaceState(null,"",location.pathname+location.search)}
+function tickClk(){document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));$("#clk").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function renderStaff(){
+  $("#stabs").innerHTML=STABS.map(([k,n])=>`<button role="tab" aria-selected="${k===stab}" data-tab="${k}">${n}</button>`).join("");
+  const P=$("#spanel"),all=load(),tdy=localISO(new Date());
+  if(stab==="gate"){renderGate(P);return}
+  if(stab==="flights"){
+    const fl=todays().sort((a,b)=>(autoSt(a)==="departed")-(autoSt(b)==="departed")||a.dep-b.dep),cnt=k=>fl.filter(f=>autoSt(f)===k).length;
+    P.innerHTML=`<h3>Departures from Los Angeles today</h3><p class="sub">Change a status or gate and the public departures board updates right away. "Boarding call" plays the chime and reads an announcement out loud.</p>
+    <div class="tiles"><div><b>${fl.length}</b><span>flights today</span></div><div><b>${cnt("ontime")}</b><span>on time</span></div><div><b>${cnt("boarding")}</b><span>boarding now</span></div><div><b>${cnt("delayed")}</b><span>delayed</span></div><div><b>${cnt("cancelled")}</b><span>cancelled</span></div></div>
+    <div class="scroll"><table class="stbl"><thead><tr><th>Time</th><th>Flight</th><th>To</th><th>Aircraft</th><th>Gate</th><th>Seats sold</th><th>Status</th><th>Actions</th></tr></thead><tbody>${fl.map(f=>{const o=ops[f.id]||{},ld=Math.round(55+rng(f.id+"L")()*42),mine=all.filter(b=>b.no===f.no&&b.date===tdy).reduce((n,b)=>n+b.pax.length,0),st=o.st||"auto",[al,ac]=OPSL[autoSt(f)];
+      return`<tr><td class="t">${hm(f.dep)}</td><td>${f.no}</td><td>${ap(f.d)[1]}</td><td>${AC(f.ac).mk} ${AC(f.ac).name.replace(" Intercontinental","").replace(" Dreamliner","")}</td><td><b>${esc(o.gate||f.gate)}</b></td><td>${ld}%${mine?` <span class="chip c-in">+${mine} booked here</span>`:""}</td>
+      <td><select data-st="${f.id}" aria-label="Status for ${f.no}">${[["auto","Auto: "+al],["ontime","On time"],["boarding","Boarding"],["final","Final call"],["delayed","Delayed"],["cancelled","Cancelled"],["departed","Departed"]].map(([v,n])=>`<option value="${v}" ${v===st?"selected":""}>${n}</option>`).join("")}</select> <span class="chip c-${ac}">${al}</span></td>
+      <td><button class="sb hot" data-call="${f.id}">Boarding call</button> <button class="sb" data-gate="${f.id}">Move gate</button></td></tr>`}).join("")}</tbody></table></div>`;
+  }
+  if(stab==="pax"){
+    const n=all.reduce((a,b)=>a+b.pax.length,0),c=k=>all.reduce((a,b)=>a+b.pax.filter(p=>(p.st||"booked")===k).length,0);
+    P.innerHTML=`<h3>Passenger list</h3><p class="sub">Everyone booked in this browser. Check people in at the desk, then board them at the gate.</p>
+    <div class="tiles"><div><b>${n}</b><span>passengers</span></div><div><b>${c("booked")}</b><span>not checked in</span></div><div><b>${c("checked")}</b><span>checked in</span></div><div><b>${c("boarded")}</b><span>on board</span></div></div>
+    <div class="row" style="margin:0 0 16px"><input class="sin" id="sq" placeholder="Search name, code or flight" aria-label="Search passengers" style="flex:1;min-width:200px"><button class="sb" id="addsample">Add sample passengers</button><button class="sb hot" data-spdfall>Print all not printed</button></div><p class="sub" id="spmsg" aria-live="polite" style="margin:-6px 0 14px">Print a ticket to hand to the passenger. It saves as a PDF for your printer and checks them in.</p>
+    ${n?`<div class="scroll"><table class="stbl"><thead><tr><th>Code</th><th>Passenger</th><th>Flight</th><th>Date</th><th>Route</th><th>Seat</th><th>Cabin</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ptb"></tbody></table></div>`:`<div class="empty">No bookings yet. Book a flight on the main page, or add sample passengers to try the desk.</div>`}`;
+    if(n)paxRows("");
+  }
+  if(stab==="fleet"){
+    const pl=fleetList(),c=k=>pl.filter(p=>p.st===k).length;
+    P.innerHTML=`<h3>Fleet status</h3><p class="sub">All ${pl.length} jets. Tap a plane to change its status.</p>
+    <div class="tiles"><div><b>${c("air")}</b><span>flying now</span></div><div><b>${c("gate")}</b><span>at a gate</span></div><div><b>${c("clean")}</b><span>being cleaned</span></div><div><b>${c("mx")}</b><span>in maintenance</span></div></div>
+    ${FLEET.map(t=>`<h3 style="font-size:16px;margin:22px 0 10px">${t.mk} ${t.name} <small style="color:#a9b1d6;font-family:Inter;font-weight:500">× ${t.count}</small></h3><div class="fgrid">${pl.filter(p=>p.t===t).map(p=>`<button data-tail="${p.tail}"><b>${p.tail}</b><span class="chip ${FST[p.st][1]}">${FST[p.st][0]}</span><small>${p.where}</small></button>`).join("")}</div>`).join("")}`;
+  }
+  if(stab==="crew"){
+    const r=rng("crew"+tdy),fl=todays(),F=["Alex","Priya","Marco","Hana","Diego","Grace","Tomás","Amara","Lukas","Mei","Owen","Sofia","Ibrahim","Nina","Jack","Leila","Ken","Paula","Yusuf","Emma","Andre","Lina","Felix","Rina"],Ln=["Rivera","Singh","Rossi","Kim","Alvarez","Okoro","Nguyen","Fischer","Moreau","Haddad","Walsh","Costa","Ito","Larsen","Mendes","Brooks"];
+    const roles=["Captain","First officer","Purser","Flight attendant","Flight attendant","Flight attendant"];
+    const crew=F.map((f,i)=>{const st=r()<.6?"duty":r()<.5?"standby":"rest",fx=fl[Math.floor(r()*fl.length)];return{n:f+" "+Ln[Math.floor(r()*Ln.length)],role:roles[i%6],st,fx,h:Math.round(20+r()*70)}});
+    const CS={duty:["On duty","c-ok"],standby:["Standby","c-dl"],rest:["Resting","c-gone"]};
+    P.innerHTML=`<h3>Crew roster</h3><p class="sub">Today's pilots and cabin crew. Sample people, made up for fun.</p>
+    <div class="tiles"><div><b>${crew.filter(c=>c.st==="duty").length}</b><span>on duty</span></div><div><b>${crew.filter(c=>c.st==="standby").length}</b><span>on standby</span></div><div><b>${crew.filter(c=>c.role==="Captain").length}</b><span>captains</span></div></div>
+    <div class="scroll"><table class="stbl"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Flight</th><th>Hours this month</th></tr></thead><tbody>${crew.map(c=>`<tr><td><b>${c.n}</b></td><td>${c.role}</td><td><span class="chip ${CS[c.st][1]}">${CS[c.st][0]}</span></td><td>${c.st==="duty"?`${c.fx.no} to ${ap(c.fx.d)[1]}, ${hm(c.fx.dep)}`:"–"}</td><td>${c.h} h</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  if(stab==="nums"){
+    const n=all.reduce((a,b)=>a+b.pax.length,0),rev=all.reduce((a,b)=>a+(b.total||0),0),by={};all.forEach(b=>{const k=b.from+" → "+b.to;by[k]=(by[k]||0)+(b.total||0)});
+    const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=top[0]?.[1]||1,pl=fleetList();
+    P.innerHTML=`<h3>The numbers</h3><p class="sub">From the bookings in this browser. All money is pretend.</p>
+    <div class="tiles"><div><b>${money(rev)}</b><span>ticket sales</span></div><div><b>${all.length}</b><span>bookings</span></div><div><b>${n}</b><span>passengers</span></div><div><b>${n?money(Math.round(rev/n)):"–"}</b><span>average fare</span></div><div><b>${Math.round(pl.filter(p=>p.st==="air"||p.st==="gate").length/pl.length*100)}%</b><span>of the fleet working</span></div></div>
+    <h3 style="font-size:16px">Top routes by sales</h3>${top.length?top.map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><div><i style="width:${v/mx*100}%"></i></div><b>${money(v)}</b></div>`).join(""):`<div class="empty">No sales yet. Book a flight or add sample passengers.</div>`}`;
+  }
+}
+const FST={air:["Flying","c-ok"],gate:["At gate","c-in"],clean:["Cleaning","c-dl"],mx:["Maintenance","c-cx"]},FORD=["air","gate","clean","mx"];
+function fleetList(){let n=400;const out=[];FLEET.forEach(t=>{for(let i=0;i<t.count;i++){const tail="N"+(n++)+"IA",r=rng(tail+localISO(new Date())),x=r(),st=ops["fl-"+tail]||(x<.58?"air":x<.76?"gate":x<.89?"clean":"mx"),dst=ap(DEST[Math.floor(r()*DEST.length)])[1];
+  out.push({tail,t,st,where:st==="air"?"Flying to "+dst:st==="gate"?"Gate at Los Angeles":st==="clean"?"Los Angeles hangar":"Check due in "+(1+Math.floor(r()*9))+" h"})}});return out}
+function paxRows(q){q=q.trim().toLowerCase();const rows=[];load().forEach(b=>b.pax.forEach((p,i)=>{const nm=p.f+" "+p.l;if(q&&!(nm+" "+b.code+" "+b.no).toLowerCase().includes(q))return;const st=p.st||"booked";
+  rows.push(`<tr><td><b>${esc(b.code)}</b>${b.sample?' <span class="chip c-gone">sample</span>':""}</td><td>${esc(nm)}</td><td>${esc(b.no)}</td><td>${esc(new Date(b.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))}</td><td>${esc(b.from)} → ${esc(b.to)}</td><td>${esc(p.seat)}</td><td>${esc(CLS[b.cls].name)}</td><td><span class="chip ${PST[st][1]}">${PST[st][0]}</span></td>
+  <td><button class="sb hot" data-spdf="${esc(b.code)}|${esc(p.seat)}">${p.printed?"Reprint":"Print ticket"}</button> ${st==="booked"?`<button class="sb go" data-pa="checked" data-code="${esc(b.code)}" data-i="${i}">Check in</button>`:st==="checked"?`<button class="sb go" data-pa="boarded" data-code="${esc(b.code)}" data-i="${i}">Board</button>`:`<button class="sb" data-pa="booked" data-code="${esc(b.code)}" data-i="${i}">Undo</button>`} <button class="sb${cxArm===b.code?" hot":""}" data-cx="${esc(b.code)}">${cxArm===b.code?"Tap again to cancel":"Cancel booking"}</button></td></tr>`)}));
+  const tb=$("#ptb");if(tb)tb.innerHTML=rows.join("")||`<tr><td colspan="9" style="color:#a9b1d6">Nobody matches that search.</td></tr>`}
+function addSamples(){const tdy=new Date(),all=load(),r=Math.random,L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  for(let k=0;k<6;k++){const d=DEST[Math.floor(r()*DEST.length)],dt=new Date(tdy);dt.setDate(dt.getDate()+(k%3));const date=localISO(dt),fi=Math.floor(r()*3),f=flights("LAX",d,date)[fi],cls=["main","main","plus","suite"][Math.floor(r()*4)],np=1+Math.floor(r()*3),tk=taken(f.id),free=[];
+    for(let row=1;row<=30&&free.length<np;row++){if(rowCls(row)!==cls)continue;for(const l of (row<=4?"AF":"ABCDEF"))if(!tk.has(row+l)&&free.length<np)free.push(row+l)}
+    let code="";for(let i=0;i<6;i++)code+=L[Math.floor(r()*L.length)];
+    const pax=free.map(seat=>{const nm=NAMES[Math.floor(r()*NAMES.length)].split(" ");return{f:nm[0],l:nm[1],seat,st:["booked","checked","boarded"][Math.floor(r()*3)]}});
+    all.unshift({code,from:"LAX",to:d,date,cls,no:f.no,dep:f.dep,gate:f.gate,ac:f.ac,pax,total:Math.round(f.fare*CLS[cls].m)*pax.length,sample:true})}
+  saveAll(all);trips();SFX.fan();renderStaff()}
+$("#stabs").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;stab=t.dataset.tab;cxArm=null;renderStaff()});
+$("#sx").addEventListener("click",closeStaff);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#staff").hidden&&$("#pview").hidden&&!chg)closeStaff()});
+$("#spanel").addEventListener("change",e=>{const id=e.target.dataset.st;if(!id)return;const v=e.target.value;ops[id]={...(ops[id]||{})};if(v==="auto")delete ops[id].st;else ops[id].st=v;saveOps();board();SFX.flap();renderStaff()});
+$("#spanel").addEventListener("input",e=>{if(e.target.id==="sq")paxRows(e.target.value)});
+$("#spanel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const fl=todays();
+  if(t.dataset.call){const f=fl.find(x=>x.id===t.dataset.call),g=(ops[f.id]?.gate)||f.gate;ops[f.id]={...(ops[f.id]||{}),st:"boarding"};saveOps();board();renderStaff();SFX.chime();setTimeout(()=>say(`Attention please. Infinity Airline flight ${f.no.replace("IA ","")} to ${ap(f.d)[1]} is now boarding at gate ${g.split("").join(" ")}. Thank you.`),1500);return}
+  if(t.dataset.gate){const f=fl.find(x=>x.id===t.dataset.gate);ops[f.id]={...(ops[f.id]||{}),gate:"ABCD"[Math.floor(Math.random()*4)]+(1+Math.floor(Math.random()*30))};saveOps();board();SFX.flap();renderStaff();return}
+  if(t.dataset.tail){const k="fl-"+t.dataset.tail,cur=fleetList().find(p=>p.tail===t.dataset.tail).st;ops[k]=FORD[(FORD.indexOf(cur)+1)%4];saveOps();SFX.pop();renderStaff();return}
+  if(t.id==="addsample"){addSamples();return}
+  if(t.dataset.pa){const all=load(),b=all.find(x=>x.code===t.dataset.code);if(!b)return;b.pax[+t.dataset.i].st=t.dataset.pa;saveAll(all);t.dataset.pa==="boarded"?SFX.chime():SFX.ding();renderStaff();return}
+  if(t.dataset.cx){if(cxArm!==t.dataset.cx){cxArm=t.dataset.cx;SFX.err();paxRows($("#sq")?.value||"");return}saveAll(load().filter(b=>b.code!==cxArm));cxArm=null;SFX.whoosh();trips();renderStaff();return}
+});
+
+// ---------- gate agent ----------
+SFX.beep=()=>tone(1950,0,.13,"square",.07);
+SFX.print=()=>{for(let i=0;i<22;i++)noise(.035,1800+(i%2)*600,1500,.1,i*.05);tone(90,0,1.1,"sawtooth",.02)};
+SFX.warn=()=>{tone(660,0,.15,"square",.06);tone(660,0,.15,"square",.06,.2)};
+const GSTEPS=[["wait","Boarding soon",""],["pre","Pre-boarding","Passengers who need extra time, and families with small children"],["g1","Group 1","Infinity Suite"],["g2","Group 2","Horizon Plus"],["g3","Group 3","Main Cabin, rows 20 to 30"],["g4","Group 4","Main Cabin, rows 9 to 19"],["final","Final call","All remaining passengers"],["closed","Gate closed","The door is closed"]];
+let gkey=null,gtray=[],gbusy=false,chg=null,glog=[];
+const fkey=f=>[f.from,f.to,f.date,f.no].join("|");
+function gFlight(k){const[from,to,date,no]=k.split("|"),f=flights(from,to,date).find(x=>x.no===no);return f?{...f,from,to,date}:null}
+const grp=(b,p)=>b.cls==="suite"?1:b.cls==="plus"?2:parseInt(p.seat)>=20?3:4;
+const onF=(b,f)=>b.from===f.from&&b.to===f.to&&b.date===f.date&&b.no===f.no;
+function manifest(f){const m=[];load().forEach(b=>{if(onF(b,f))b.pax.forEach((p,i)=>m.push({b,p,i,g:grp(b,p)}))});return m.sort((a,c)=>parseInt(a.p.seat)-parseInt(c.p.seat)||a.p.seat.localeCompare(c.p.seat))}
+const gstep=f=>ops["g-"+f.id]||0;
+function gOptions(){const t=localISO(new Date()),seen=new Set(),o=[];
+  load().forEach(b=>{const k=[b.from,b.to,b.date,b.no].join("|");if(!seen.has(k)&&gFlight(k)){seen.add(k);o.push(k)}});
+  todays().forEach(f=>{const k=fkey({...f,from:"LAX",to:f.d,date:t});if(!seen.has(k)){seen.add(k);o.push(k)}});
+  return o.map(k=>{const f=gFlight(k),n=manifest(f).length;return{k,f,n}}).sort((a,b)=>a.f.date.localeCompare(b.f.date)||a.f.dep-b.f.dep)}
+function gateDisplay(f,big){const s=gstep(f),[k,label,desc]=GSTEPS[s],m=manifest(f),on=m.filter(x=>x.p.st==="boarded").length,ov=ops[f.id]||{},gate=ov.gate||f.gate,delayed=ov.st==="delayed",cls=k==="final"?"fin":k==="closed"?"cl":k==="wait"?"wt":"go";
+  return`<div class="gd ${big?"big":""}"><div class="gd-top"><span class="gd-logo">${loopIcon}INFINITY AIRLINE</span><span>Gate <b>${esc(gate)}</b></span><span data-clock>${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span></div>
+  <div class="gd-main"><div><div class="gd-no">${f.no} · ${AC(f.ac).mk} ${AC(f.ac).name}</div><div class="gd-to">${ap(f.to)[1]}</div><div class="gd-t">${f.date===localISO(new Date())?"Today":esc(new Date(f.date+"T12:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}))} · Departs <b${delayed?' style="text-decoration:line-through;opacity:.6"':""}>${hm(f.dep)}</b>${delayed?` <b class="gd-dl">${hm(f.dep+30)}</b>`:""} · Boarding ${hm(f.dep-40)}</div></div>
+  <div class="gd-st ${cls}" ${big?"":'aria-live="polite"'}><small>${k==="wait"?"Please wait":k==="closed"?"Sorry":k==="final"?"Last chance":"Now boarding"}</small><strong>${label}</strong><span>${desc||(k==="wait"?"Boarding begins at "+hm(f.dep-40):"")}</span></div></div>
+  <div class="gd-grp">${[0,1,2,3,4].map(g=>{const st=g+1;return`<span class="${s>st||s>=6?"done":s===st?"now":""}">${g?"Group "+g:"Pre-boarding"}</span>`}).join("")}</div>
+  <div class="gd-bar"><i style="width:${m.length?on/m.length*100:0}%"></i></div><div class="gd-foot">${on} of ${m.length} passengers on board</div></div>`}
+function renderGate(P){
+  const opts=gOptions();if(!gkey||!gFlight(gkey))gkey=(opts.find(o=>o.n)||opts.find(o=>autoSt({...o.f,id:o.f.id})!=="departed")||opts[0]).k;
+  const f=gFlight(gkey),m=manifest(f),s=gstep(f),cnt=k=>m.filter(x=>(x.p.st||"booked")===k).length;
+  P.innerHTML=`<div class="gtop"><label class="gsel">Flight<select id="gfl">${opts.map(o=>`<option value="${esc(o.k)}" ${o.k===gkey?"selected":""}>${o.f.date===localISO(new Date())?"Today":esc(o.f.date)} ${hm(o.f.dep)} · ${o.f.no} · ${esc(ap(o.f.from)[0])} → ${esc(ap(o.f.to)[1])}${o.n?` · ${o.n} pax`:""}</option>`).join("")}</select></label>
+   <button class="sb" data-gsample>Fill with sample passengers</button><button class="sb hot" data-gshow>Show to passengers</button></div>
+  <div class="ggrid"><div>${gateDisplay(f)}</div>
+   <div class="gctl"><h3>Boarding</h3><p class="sub" style="margin:0 0 10px">Step ${s+1} of ${GSTEPS.length}: <b style="color:#fff">${GSTEPS[s][1]}</b></p>
+    <button class="bigbtn" data-gnext ${s>=GSTEPS.length-1?"disabled":""}>${s>=GSTEPS.length-1?"Boarding finished":"Call "+GSTEPS[s+1][1]}</button>
+    <div class="row" style="margin-top:10px"><button class="sb" data-gback ${s?"":"disabled"}>Back a step</button><button class="sb" data-greset>Reset</button><button class="sb" data-gsay>Repeat call</button></div>
+    <div class="tiles" style="margin:16px 0 0;grid-template-columns:repeat(3,1fr)"><div><b>${cnt("booked")}</b><span>not checked in</span></div><div><b>${cnt("checked")}</b><span>checked in</span></div><div><b>${cnt("boarded")}</b><span>on board</span></div></div></div></div>
+  <div class="ggrid2"><div class="gbox"><h3>Ticket printer</h3><p class="sub">Prints a boarding pass and checks the passenger in.</p><div class="printer"><div class="pslot"></div><div class="pout" id="pout"></div><div class="plight ${gbusy?"on":""}"></div></div>
+    <div class="row"><button class="sb hot" data-gpdf>Send printed passes to a real printer (PDF)</button><button class="sb go" data-gprintall>Print all not printed (${m.filter(x=>!x.p.printed).length})</button></div>
+    <h3 style="font-size:15px;margin:18px 0 8px">Printed passes <span class="sub" style="font-size:13px">· drag one onto the scanner, or tap Scan</span></h3><div class="tray" id="tray">${gtray.filter(t=>m.some(x=>x.b.code+"|"+x.p.seat===t)).map(t=>{const x=m.find(y=>y.b.code+"|"+y.p.seat===t);return miniPass(x,f)}).join("")||`<p class="sub">No printed passes waiting.</p>`}</div></div>
+   <div class="gbox"><h3>Barcode scanner</h3><p class="sub">Reads the bars, checks the flight and group, then boards the passenger. To scan on a phone or another computer, open this page there and choose Staff, then Scanner screen.</p>
+    <div class="scanner" id="scanner"><div class="swin" id="swin"><span>Drop a boarding pass here</span></div><div class="laser"></div></div>
+    <div class="slog" id="slog" aria-live="polite">${glog.map(l=>`<div class="${l[0]}">${l[1]}</div>`).join("")}</div></div></div>
+  <div class="ggrid2"><div class="gbox" style="padding:0;background:none"><h3>Passengers on this flight</h3>${m.length?`<div class="scroll"><table class="stbl"><thead><tr><th>Seat</th><th>Passenger</th><th>Group</th><th>Status</th><th>Actions</th></tr></thead><tbody>${m.map(x=>{const st=x.p.st||"booked",id=esc(x.b.code)+'" data-i="'+x.i;return`<tr><td class="t">${esc(x.p.seat)}</td><td><b>${esc(x.p.f+" "+x.p.l)}</b><br><small style="color:#a9b1d6">${esc(x.b.code)} · ${CLS[x.b.cls].name}${x.p.printed?" · pass printed":""}</small></td><td>${x.g}</td><td><span class="chip ${PST[st][1]}">${PST[st][0]}</span></td><td><button class="sb" data-gprint="${id}">${x.p.printed?"Reprint":"Print"}</button> ${st!=="boarded"?`<button class="sb go" data-gboard="${id}">Board</button>`:`<button class="sb" data-gunb="${id}">Unboard</button>`} <button class="sb" data-gchg="${id}">Change flight or seat</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">Nobody is booked on this flight yet. Book one on the main page, or fill it with sample passengers.</div>`}</div>
+   <div class="gbox"><h3>Who's on board</h3><div class="gseat">${seatMini(f,m)}</div><div class="legend" style="margin-top:12px;font-size:13px;color:#a9b1d6"><div><span style="background:#2bd47f"></span>On board</div><div><span style="background:#4f8dff"></span>Checked in</div><div><span style="background:#8c93b8"></span>Booked</div><div><span style="background:#1a2152"></span>Sold to other travelers</div></div></div></div>
+  ${chg?changeDlg():""}`;
+}
+function miniPass(x,f){const t=x.b.code+"|"+x.p.seat;return`<div class="mp" draggable="true" data-pass="${esc(t)}"><div class="mp-h">${loopIcon}<span>${f.no}</span><span>${esc(f.from)} → ${esc(f.to)}</span></div><div class="mp-b"><b>${esc((x.p.l+", "+x.p.f).toUpperCase())}</b><span>Seat <b>${esc(x.p.seat)}</b> · Group ${x.g}</span></div>${barcode(t)}<small class="bct">${esc(t)}</small><div class="row" style="margin:0;gap:6px"><button class="sb" data-scan="${esc(t)}" style="flex:1">Scan</button><button class="sb" data-bigbc="${esc(t)}">Big</button></div></div>`}
+function seatMini(f,m){const tk=taken(f.id),mine={};m.forEach(x=>mine[x.p.seat]=x.p.st||"booked");let h="";
+  for(let r=1;r<=30;r++){const L=r<=4?["A","","","","","","F"]:["A","B","C","","D","E","F"];h+=`<div class="gr"><span>${r}</span>${L.map(l=>{if(!l)return"<i class=e></i>";const id=r+l,st=mine[id];return`<i class="${st?"s-"+st:tk.has(id)?"tk":""}" title="${id}${st?" "+PST[st][0]:""}"></i>`}).join("")}</div>`}return h}
+function gtaken(f,except){const t=taken(f.id);load().forEach(b=>{if(onF(b,f))b.pax.forEach(p=>{if(p.seat!==except)t.add(p.seat)})});return t}
+function changeDlg(){const all=load(),b=all.find(x=>x.code===chg.code);if(!b){chg=null;return""}const p=b.pax[chg.i],cur=gFlight(chg.from);
+  const d2=new Date(b.date+"T12:00");d2.setDate(d2.getDate()+1);
+  const choices=[b.date,localISO(d2)].flatMap(dt=>flights(b.from,b.to,dt).map(fl=>({...fl,from:b.from,to:b.to,date:dt})));
+  const nf=gFlight(chg.to),tk=gtaken(nf,fkey(nf)===chg.from?p.seat:null);let rows="";
+  for(let r=1;r<=30;r++){const c=rowCls(r);rows+=`<div class="gr"><span>${r}</span>${(r<=4?["A","","","","","","F"]:["A","B","C","","D","E","F"]).map(l=>{if(!l)return"<i class=e></i>";const id=r+l,ok=c===b.cls&&!tk.has(id);return`<button class="cs ${id===chg.seat?"on":""} ${ok?"":"no"}" ${ok?`data-cseat="${id}"`:"disabled"} aria-label="Seat ${id}">${id===chg.seat?"✓":""}</button>`}).join("")}</div>`}
+  return`<div class="gdlg" role="dialog" aria-label="Change flight or seat"><div class="gdin"><h3>Change ${esc(p.f+" "+p.l)}</h3><p class="sub">Now on ${esc(b.no)}, ${esc(b.date)}, seat ${esc(p.seat)} · ${CLS[b.cls].name}. Pick a flight, then a seat in the same cabin.</p>
+   <div class="fchoices">${choices.map(c=>`<button class="sb ${fkey(c)===chg.to?"hot":""}" data-cfl="${esc(fkey(c))}">${esc(c.date===localISO(new Date())?"Today":new Date(c.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}))} ${hm(c.dep)} · ${c.no}</button>`).join("")}</div>
+   <div class="gseat pick">${rows}</div>
+   <p class="sub" style="margin:12px 0 0">New: <b style="color:#fff">${esc(nf.no)} ${hm(nf.dep)}, seat ${esc(chg.seat||"not picked")}</b></p>
+   <div class="row"><button class="sb" data-cno>Cancel</button><button class="sb go" data-cok ${chg.seat?"":"disabled"}>Save change</button></div></div></div>`}
+function applyChange(){const all=load(),b=all.find(x=>x.code===chg.code);if(!b)return;const p=b.pax[chg.i],nf=gFlight(chg.to),moved=fkey(nf)!==chg.from;
+  if(!moved){p.seat=chg.seat;p.printed=false}
+  else{const np={...p,seat:chg.seat,st:"booked",printed:false},nb={...b,date:nf.date,no:nf.no,dep:nf.dep,gate:nf.gate,ac:nf.ac,pax:[np],total:Math.round(nf.fare*CLS[b.cls].m)};
+    if(b.pax.length===1)Object.assign(b,nb);else{b.pax.splice(chg.i,1);b.total=Math.round((b.total||0)*b.pax.length/(b.pax.length+1));const L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let code="";for(let i=0;i<6;i++)code+=L[Math.floor(Math.random()*L.length)];nb.code=code;all.unshift(nb);glogAdd("ok",`Split off to new booking ${code}.`)}}
+  gtray=gtray.filter(t=>t!==chg.code+"|"+p.seat&&t!==chg.code+"|"+chg.seat);
+  glogAdd("ok",`${esc(p.f+" "+p.l)} moved to ${esc(nf.no)}, seat ${esc(chg.seat)}.`);saveAll(all);chg=null;SFX.chime();trips()}
+function glogAdd(c,t){glog.unshift([c,new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · "+t]);glog=glog.slice(0,8)}
+function announce(f){const s=gstep(f),[k,label,desc]=GSTEPS[s],to=ap(f.to)[1],no=f.no.replace("IA ",""),g=(ops[f.id]?.gate||f.gate).split("").join(" ");
+  const t=k==="pre"?`Good afternoon. Infinity Airline flight ${no} to ${to} will begin boarding. We now invite passengers who need extra time, and families with small children, to board at gate ${g}.`:k.startsWith("g")?`We are now inviting ${label}, ${desc}, to board flight ${no} to ${to}.`:k==="final"?`This is the final boarding call for Infinity Airline flight ${no} to ${to}. All remaining passengers, please board now at gate ${g}.`:k==="closed"?`The boarding door for flight ${no} to ${to} is now closed. Thank you.`:"";
+  SFX.chime();if(t)setTimeout(()=>say(t),1500)}
+function gSet(f,s){ops["g-"+f.id]=s;const k=GSTEPS[s][0];ops[f.id]={...(ops[f.id]||{})};if(k==="wait")delete ops[f.id].st;else ops[f.id].st=k==="final"?"final":k==="closed"?"departed":"boarding";saveOps();board()}
+function gRefresh(){renderGate($("#spanel"));const pv=$("#pview");if(pv&&!pv.hidden)pv.innerHTML=gateDisplay(gFlight(gkey),1)+`<button class="sb pvx" data-pvx>Back to gate agent</button>`}
+function gUpd(code,i,fn){const all=load(),b=all.find(x=>x.code===code);if(!b)return null;fn(b.pax[i],b);saveAll(all);return b}
+function doPrint(list){if(gbusy||!list.length)return;gbusy=true;const f=gFlight(gkey);let k=0;
+  const one=()=>{const x=list[k],t=x.b.code+"|"+x.p.seat,pout=$("#pout");SFX.print();if(pout){pout.innerHTML=miniPass(x,f);pout.classList.remove("go");void pout.offsetWidth;pout.style.animationDuration=(list.length>1?.65:1.3)+"s";pout.classList.add("go")}$(".plight")?.classList.add("on");
+    setTimeout(()=>{gUpd(x.b.code,x.i,p=>{p.printed=true;if((p.st||"booked")==="booked")p.st="checked"});if(!gtray.includes(t))gtray.push(t);glogAdd("in",`Printed pass for ${esc(x.p.f+" "+x.p.l)}, seat ${esc(x.p.seat)}.`);k++;gRefresh();
+      if(k<list.length)one();else{gbusy=false;gRefresh()}},list.length>1?650:1300)};
+  one()}
+function processScan(txt,f){const m=/^([A-Z0-9]{6})\|?(\d{1,2}[A-F])$/.exec(String(txt||"").toUpperCase().replace(/\s/g,""));
+  if(!m)return{c:"bad",msg:"Could not read that barcode."};
+  const code=m[1],seat=m[2],b=load().find(x=>x.code===code),i=b?b.pax.findIndex(p=>p.seat===seat):-1;
+  if(!b||i<0)return{c:"bad",msg:`${code} seat ${seat}: no booking found.`};
+  const p=b.pax[i],nm=p.f+" "+p.l,bf=gFlight([b.from,b.to,b.date,b.no].join("|")),g=grp(b,p),s=bf?gstep(bf):6;
+  if(f&&!onF(b,f))return{c:"bad",msg:`${nm} is on ${b.no} to ${ap(b.to)[1]}, not this flight.`};
+  if(p.st==="boarded")return{c:"warn",msg:`${nm} is already on board.`};
+  if(GSTEPS[s][0]==="closed")return{c:"bad",msg:`The gate for ${b.no} is closed.`};
+  if(s<g+1)return{c:"warn",msg:`${nm} is in Group ${g}, which hasn't been called yet.`,force:{code,i}};
+  gUpd(code,i,q=>{q.st="boarded";q.printed=true});gtray=gtray.filter(x=>x!==code+"|"+seat);
+  return{c:"ok",msg:`Welcome aboard, ${nm}! Seat ${seat}.`,nm,seat,to:ap(b.to)[1],no:b.no}}
+const scanSound=c=>c==="ok"?SFX.beep():c==="warn"?SFX.warn():SFX.err();
+function doScan(t){if(gbusy)return;const src=document.querySelector(`.mp[data-pass="${CSS.escape(t)}"] svg.bc`);if(!src)return;gbusy=true;const win=$("#swin");win.innerHTML="";const clone=src.cloneNode(true);win.appendChild(clone);$("#scanner").classList.add("scanning");
+  setTimeout(()=>{$("#scanner")?.classList.remove("scanning");gbusy=false;
+    const txt=bcRead([...clone.querySelectorAll("rect.b")].map(r=>+r.getAttribute("width"))),r=processScan(txt,gFlight(gkey));
+    scanSound(r.c);glogAdd(r.c,(txt?`Read ${esc(txt)}: `:"")+esc(r.msg)+(r.force?` <button class="sb" data-gforce="${esc(r.force.code)}" data-i="${r.force.i}">Let them board anyway</button>`:""));gRefresh()},900)}
+function gSample(){const f=gFlight(gkey),all=load(),tk=gtaken(f),L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=Math.random;
+  ["suite","plus","main","main","main","main","main","main","main","main"].forEach(cls=>{const np=1+Math.floor(r()*(cls==="suite"?1:3)),free=[];
+    const rows=[...Array(30).keys()].map(x=>x+1).filter(x=>rowCls(x)===cls).sort(()=>r()-.5);
+    for(const row of rows){for(const l of (row<=4?"AF":"ABCDEF"))if(!tk.has(row+l)&&free.length<np){free.push(row+l);tk.add(row+l)}if(free.length>=np)break}
+    if(!free.length)return;let code="";for(let i=0;i<6;i++)code+=L[Math.floor(r()*L.length)];const last=NAMES[Math.floor(r()*NAMES.length)].split(" ")[1];
+    all.unshift({code,from:f.from,to:f.to,date:f.date,cls,no:f.no,dep:f.dep,gate:f.gate,ac:f.ac,pax:free.map(seat=>({f:NAMES[Math.floor(r()*NAMES.length)].split(" ")[0],l:last,seat,st:r()<.35?"checked":"booked"})),total:Math.round(f.fare*CLS[cls].m)*free.length,sample:true})});
+  saveAll(all);trips();SFX.fan();glogAdd("in","Added sample passengers.");gRefresh()}
+function closePview(){const pv=$("#pview");if(pv&&!pv.hidden){pv.hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch{}}}
+$("#spanel").addEventListener("change",e=>{if(e.target.id==="gfl"){gkey=e.target.value;gtray=[];glog=[];chg=null;SFX.flap();gRefresh()}});
+$("#spanel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t||stab!=="gate")return;const f=gFlight(gkey),d=t.dataset;
+  if("gnext" in d){const s=Math.min(gstep(f)+1,GSTEPS.length-1);gSet(f,s);announce(f);gRefresh();return}
+  if("gback" in d){gSet(f,Math.max(0,gstep(f)-1));SFX.flap();gRefresh();return}
+  if("greset" in d){gSet(f,0);SFX.whoosh();gRefresh();return}
+  if("gsay" in d){announce(f);return}
+  if("gsample" in d){gSample();return}
+  if("gshow" in d){const pv=$("#pview");pv.hidden=false;pv.innerHTML=gateDisplay(f,1)+`<button class="sb pvx" data-pvx>Back to gate agent</button>`;SFX.chime();try{pv.requestFullscreen?.().catch(()=>{})}catch{}return}
+  if("gprintall" in d){doPrint(manifest(f).filter(x=>!x.p.printed));return}
+  if(d.gprint){const x=manifest(f).find(y=>y.b.code===d.gprint&&y.i===+d.i);if(x)doPrint([x]);return}
+  if(d.gboard||d.gforce){const c=d.gboard||d.gforce;const b=gUpd(c,+d.i,p=>p.st="boarded");if(b){gtray=gtray.filter(x=>x!==c+"|"+b.pax[+d.i].seat);SFX.beep();glogAdd("ok",`${esc(b.pax[+d.i].f+" "+b.pax[+d.i].l)} boarded${d.gforce?" (let through early)":" by hand"}.`)}gRefresh();return}
+  if(d.gunb){gUpd(d.gunb,+d.i,p=>p.st="checked");SFX.whoosh();gRefresh();return}
+  if(d.scan){doScan(d.scan);return}
+  if(d.gchg){chg={code:d.gchg,i:+d.i,from:gkey,to:gkey,seat:null};SFX.pop();gRefresh();return}
+  if(d.cfl){chg.to=d.cfl;chg.seat=null;SFX.tick();gRefresh();return}
+  if(d.cseat){chg.seat=d.cseat;SFX.pop();gRefresh();return}
+  if("cno" in d){chg=null;gRefresh();return}
+  if("cok" in d){applyChange();gRefresh();return}
+});
+$("#spanel").addEventListener("dragstart",e=>{const m=e.target.closest?.(".mp");if(m){e.dataTransfer.setData("text/plain",m.dataset.pass);e.dataTransfer.effectAllowed="move"}});
+$("#spanel").addEventListener("dragover",e=>{if(e.target.closest?.("#scanner")){e.preventDefault();$("#scanner").classList.add("hover")}});
+$("#spanel").addEventListener("dragleave",e=>{if(e.target.closest?.("#scanner"))$("#scanner").classList.remove("hover")});
+$("#spanel").addEventListener("drop",e=>{if(e.target.closest?.("#scanner")){e.preventDefault();$("#scanner").classList.remove("hover");doScan(e.dataTransfer.getData("text/plain"))}});
+function pvNext(){const f=gFlight(gkey);if(!f)return;const s=gstep(f);if(s>=GSTEPS.length-1){SFX.err();return}gSet(f,s+1);announce(f);gRefresh()}
+$("#pview").addEventListener("click",e=>{if(e.target.closest("[data-pvx]")){closePview();return}pvNext()});
+addEventListener("keydown",e=>{if($("#pview").hidden)return;if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();pvNext()}else if(e.key==="ArrowLeft"){const f=gFlight(gkey);gSet(f,Math.max(0,gstep(f)-1));SFX.flap();gRefresh()}});
+addEventListener("keydown",e=>{if(e.key==="Escape")closePview()});
+
+// ---------- scanner screen ----------
+let skey="any",sbusy=false,slog=[];
+function openScanner(){const v=$("#scanv");v.hidden=false;document.body.style.overflow="hidden";if(gkey)skey=gkey;renderScanner();syncState(synced)}
+function closeScanner(){$("#scanv").hidden=true;if($("#staff").hidden)document.body.style.overflow="";if(location.hash==="#scanner")history.replaceState(null,"",location.pathname+location.search)}
+function renderScanner(){const sel=$("#scfl");if(document.activeElement!==sel){const o=gOptions();if(skey!=="any"&&!o.some(x=>x.k===skey))skey="any";sel.innerHTML=`<option value="any">Any flight (check each pass's own flight)</option>`+o.map(x=>`<option value="${esc(x.k)}" ${x.k===skey?"selected":""}>${x.f.date===localISO(new Date())?"Today":esc(x.f.date)} ${hm(x.f.dep)} · ${x.f.no} → ${esc(ap(x.f.to)[1])}${x.n?` · ${x.n} pax`:""}</option>`).join("");sel.value=skey}
+  if(skey!=="any"){const f=gFlight(skey),m=manifest(f),on=m.filter(x=>x.p.st==="boarded").length;$("#sctiles").innerHTML=`<div><b>${on} / ${m.length}</b><span>on board</span></div><div><b>${esc(GSTEPS[gstep(f)][1])}</b><span>boarding now</span></div><div><b>${esc(ops[f.id]?.gate||f.gate)}</b><span>gate</span></div>`}
+  else{const all=load(),n=all.reduce((a,b)=>a+b.pax.length,0),on=all.reduce((a,b)=>a+b.pax.filter(p=>p.st==="boarded").length,0);$("#sctiles").innerHTML=`<div><b>${on} / ${n}</b><span>on board, all flights</span></div>`}
+  $("#sclog").innerHTML=slog.map(l=>`<div class="${l.c}">${esc(l.t)} · ${esc(l.msg)}${l.force?` <button class="sb" data-sforce="${esc(l.force.code)}" data-i="${l.force.i}">Let them board anyway</button>`:""}</div>`).join("")||`<p class="sub" style="margin:0;color:#a9b1d6">Nothing scanned yet.</p>`}
+function showResult(r,txt){const el=$("#scres");el.className="scres "+r.c;el.innerHTML="";const a=document.createElement("strong"),b=document.createElement("span");a.textContent=r.c==="ok"?"Boarded":r.c==="warn"?"Wait":r.c==="busy"?"Reading…":"Not boarded";b.textContent=r.msg;el.append(a,b);
+  if(r.c!=="busy"){scanSound(r.c);slog.unshift({c:r.c,t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"}),msg:(txt?txt+": ":"")+r.msg,force:r.force});slog=slog.slice(0,12);renderScanner();refreshAll()}}
+function scanText(txt){const f=skey==="any"?null:gFlight(skey);showResult(processScan(txt,f),txt)}
+async function scanFile(file){if(!file||sbusy)return;sbusy=true;showResult({c:"busy",msg:"Looking for the barcode in your photo"});
+  let txt=null;try{txt=await decodeImage(file)}catch{}sbusy=false;
+  if(!txt){showResult({c:"bad",msg:"No barcode found. Hold the pass flat and fill the photo with the barcode, or tap Big on the pass first."});return}scanText(txt)}
+async function decodeImage(file){let img;try{img=await createImageBitmap(file)}catch{img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+  const sc=Math.min(1,1400/Math.max(img.width,img.height)),W=Math.max(1,Math.round(img.width*sc)),H=Math.max(1,Math.round(img.height*sc)),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<W*H;i++)g[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
+  const line=(x0,y0,dx,dy,n)=>{const a=new Uint8Array(n);let m=0;for(let i=0;i<n;i++){const x=Math.round(x0+dx*i),y=Math.round(y0+dy*i);if(x<0||y<0||x>=W||y>=H)continue;a[m++]=g[y*W+x]}return a.subarray(0,m)};
+  for(const deg of [0,-3,3,-6,6,-10,10,-15,15]){const t=Math.tan(deg*Math.PI/180);
+    for(let k=1;k<40;k++){const y=H*k/40-t*W/2,r=decodeLine(line(0,y,1,t,W));if(r)return r}
+    for(let k=1;k<40;k++){const x=W*k/40-t*H/2,r=decodeLine(line(x,0,t,1,H));if(r)return r}}
+  return null}
+function decodeLine(L){let mn=255,mx=0,sum=0;for(const v of L){if(v<mn)mn=v;if(v>mx)mx=v;sum+=v}if(mx-mn<50)return null;
+  for(const th of [(mn+mx)/2,sum/L.length]){const bars=[];let i=0;while(i<L.length){const dk=L[i]<th;let j=i;while(j<L.length&&(L[j]<th)===dk)j++;if(dk)bars.push([i,j-i]);i=j}
+    for(let a=0;a<bars.length;a++)for(let k=8;k<=13;k++){const n=4+6*k;if(a+n>bars.length)break;let gmin=1e9,gmax=0;
+      for(let q=a;q<a+n-1;q++){const gp=bars[q+1][0]-bars[q][0]-bars[q][1];if(gp<gmin)gmin=gp;if(gp>gmax)gmax=gp}if(gmax>gmin*3+3)continue;
+      const ws=bars.slice(a,a+n).map(b=>b[1]);for(const w of [ws,ws.slice().reverse()]){const inner=w.slice(2,-2),lo=Math.min(...inner),hi=Math.max(...inner);if(hi<lo*1.6)continue;const t=(lo+hi)/2;if(w[0]<t||w[1]<t||w[n-1]<t||w[n-2]<t)continue;
+        const txt=bcRead([4,4,...inner.map(v=>v>t?3:1),4,4]);if(txt&&/^[A-Z0-9]{6}\|\d{1,2}[A-F]$/.test(txt))return txt}}}
+  return null}
+$("#scx").addEventListener("click",closeScanner);
+$("#scfl").addEventListener("change",e=>{skey=e.target.value;SFX.flap();const el=$("#scres");el.className="scres idle";el.innerHTML="<strong>Ready to scan</strong><span>Take a photo of the barcode on a boarding pass</span>";renderScanner()});
+for(const id of ["scam","spick"])$("#"+id).addEventListener("change",e=>{scanFile(e.target.files[0]);e.target.value=""});
+document.querySelectorAll(".scbtns label").forEach(l=>l.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();l.click()}}));
+$("#scform").addEventListener("submit",e=>{e.preventDefault();const v=$("#sctxt").value.trim();if(v){scanText(v);$("#sctxt").value=""}});
+$("#sclog").addEventListener("click",e=>{const t=e.target.closest("[data-sforce]");if(!t)return;const b=gUpd(t.dataset.sforce,+t.dataset.i,p=>{p.st="boarded";p.printed=true});if(b){const p=b.pax[+t.dataset.i];slog.forEach(l=>{if(l.force&&l.force.code===t.dataset.sforce&&l.force.i===+t.dataset.i)l.force=null});showResult({c:"ok",msg:`Welcome aboard, ${p.f} ${p.l}! Seat ${p.seat}. (Let through early)`})}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-openscan]");if(t){openScanner();return}const bb=e.target.closest("[data-bigbc]");if(bb){const v=bb.dataset.bigbc,o=$("#bigbc");o.innerHTML=barcode(v)+`<b></b><span>Point the scanner's camera here · tap to close</span>`;o.querySelector("b").textContent=v;o.hidden=false;return}if(e.target.closest("#bigbc"))$("#bigbc").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#bigbc").hidden)$("#bigbc").hidden=true;else if(!$("#scanv").hidden)closeScanner()}});
+// ---------- shared sync ----------
+function refreshAll(){try{trips()}catch{}if(tShown){const b=load().find(x=>x.code===tShown);if(b&&!tArm)try{showTrip(b)}catch{}else if(!b){tShown=null}}try{board()}catch{}
+  const st=$("#staff");if(st&&!st.hidden&&!gbusy&&!chg){const a=document.activeElement;if(!(a&&a.closest&&a.closest("#spanel")&&a.matches("input,select"))){if(stab==="gate")gRefresh();else renderStaff()}}
+  if(!$("#scanv").hidden&&!sbusy)renderScanner()}
+(async()=>{let d=null;try{d=await window.claude?.use?.("db")}catch{}if(!d){syncState(false);return}sdb=d;let mig=false;try{mig=localStorage.getItem("infinity-migrated")==="1"}catch{}
+  sdb.collection("bookings").onSnapshot(snap=>{const live=!(snap.metadata&&snap.metadata.fromCache);if(!live&&!snap.docs.length)return;const remote=snap.docs.map(x=>x.data());
+    if(live&&!mig){mig=true;try{localStorage.setItem("infinity-migrated","1")}catch{}const have=new Set(remote.map(b=>b.code));localSeed.filter(b=>!have.has(b.code)).forEach(b=>{b.t=b.t||Date.now();remote.push(cpy(b));dbQ("bookings/"+b.code,cpy(b))})}
+    mem=remote.sort((a,b)=>(b.t||0)-(a.t||0));persist();if(live)syncState(true);refreshAll()},()=>syncState(false));
+  let firstO=true;sdb.collection("ops").onSnapshot(snap=>{const live=!(snap.metadata&&snap.metadata.fromCache);if(!live&&!snap.docs.length)return;const o={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.k)o[v.k]=v.v});
+    if(live&&firstO){firstO=false;Object.keys(ops).forEach(k=>{if(!(k in o)){o[k]=ops[k];dbQ("ops/"+k,{k,v:cpy(ops[k])})}})}
+    ops=o;opsPrev=cpy(o);try{localStorage.setItem(OKEY,JSON.stringify(ops))}catch{}refreshAll()},()=>{})})();
+
+// ---------- printable PDF tickets ----------
+let jsp=null;
+function loadPdf(){return jsp||(jsp=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=()=>window.jspdf?res(window.jspdf.jsPDF):rej();sc.onerror=()=>{jsp=null;rej()};document.head.appendChild(sc)}))}
+const pdfTxt=t=>String(t).normalize("NFC").replace(/[^\x20-\x7E\u00A0-\u00FF]/g,"");
+function drawPass(doc,b,p){const BL=[29,63,214],CO=[255,106,61],INK=[11,18,48],SO=[90,99,134],row=parseInt(p.seat),zone=b.cls==="suite"?1:b.cls==="plus"?2:row>=20?3:4,f=gFlight([b.from,b.to,b.date,b.no].join("|")),gate=(f&&ops[f.id]&&ops[f.id].gate)||b.gate,txt=b.code+"|"+p.seat;
+  doc.setFillColor(255,255,255);doc.rect(0,0,200,80,"F");
+  doc.setFillColor(...CO);doc.rect(152,0,48,80,"F");doc.setFillColor(...BL);doc.rect(0,0,152,13,"F");
+  doc.setDrawColor(...CO);doc.setLineWidth(1);doc.ellipse(9,6.5,2.8,2.1,"S");doc.ellipse(14.4,6.5,2.8,2.1,"S");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("INFINITY AIRLINE",20,8.6);doc.setFontSize(10);doc.text(pdfTxt(CLS[b.cls].name),148,8.6,{align:"right"});
+  doc.setTextColor(...INK);doc.setFontSize(30);doc.text(b.from,8,29);doc.text(b.to,62,29);
+  doc.setDrawColor(...CO);doc.setLineWidth(.9);doc.ellipse(45.5,26,2.7,1.9,"S");doc.ellipse(50.7,26,2.7,1.9,"S");
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...SO);doc.text(pdfTxt(ap(b.from)[1]),8,34.5);doc.text(pdfTxt(ap(b.to)[1]),62,34.5);if(b.ac)doc.text(pdfTxt(AC(b.ac).mk+" "+AC(b.ac).name),148,34.5,{align:"right"});
+  const cols=[["Passenger",pdfTxt((p.l+", "+p.f).toUpperCase()).slice(0,24),8],["Flight",b.no,70],["Date",new Date(b.date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),95],["Departs",hm(b.dep),128]];
+  cols.forEach(([l,v,x])=>{doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...SO);doc.text(l,x,41.5);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...INK);doc.text(String(v),x,47)});
+  const ws=bcWidths(txt),gap=1.6,tot=ws.reduce((a,w)=>a+w+gap,0)-gap,sx=136/tot;let x=8;doc.setFillColor(...INK);ws.forEach(w=>{doc.rect(x,52,w*sx,17,"F");x+=(w+gap)*sx});
+  doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...INK);doc.text(txt,76,74,{align:"center"});
+  doc.setLineDashPattern([1.5,1.5],0);doc.setDrawColor(255,255,255);doc.setLineWidth(.6);doc.line(152,0,152,80);doc.setLineDashPattern([],0);
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Seat",157,12);doc.setFont("helvetica","bold");doc.setFontSize(30);doc.text(p.seat,157,25);
+  doc.setFontSize(10);[["Gate",gate],["Zone",String(zone)],["Boards",hm(b.dep-40)],["Flight",b.no]].forEach(([l,v],k)=>{doc.setFont("helvetica","normal");doc.text(l,157,36+k*8);doc.setFont("helvetica","bold");doc.text(String(v),196,36+k*8,{align:"right"})});
+  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("Just for fun - not a real ticket",157,74)}
+async function printItems(items,btn,out,name){const show=t=>out(t);if(!items.length){show("Nothing to print.");SFX.err();return}
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Printing…";
+  try{const dl=window.claude?await window.claude.use("downloads"):null;if(window.claude&&!dl)throw{code:"unavailable"};const J=await loadPdf();const doc=new J({orientation:"landscape",unit:"mm",format:[80,200]});
+    items.forEach((x,k)=>{if(k)doc.addPage([80,200],"landscape");drawPass(doc,x.b,x.p)});const fn=`Infinity boarding passes ${name}.pdf`,blob=doc.output("blob");
+    if(dl)await dl.save({filename:fn,data:blob});else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}SFX.print();
+    const all=load();items.forEach(x=>{const b=all.find(y=>y.code===x.b.code),p=b&&b.pax.find(q=>q.seat===x.p.seat);if(p){p.printed=true;if((p.st||"booked")==="booked")p.st="checked"}});saveAll(all);
+    show(`Saved ${items.length} ticket${items.length>1?"s":""} for the printer. Open the PDF and print it, then hand ${items.length>1?"them":"it"} to the passenger${items.length>1?"s":""}.`)}
+  catch(e){const c=e&&e.code;SFX.err();show(c==="declined"?"Printing cancelled.":c==="unavailable"||c==="not_granted"||c==="host_unavailable"?"Printing isn't available in this view. Open the page in Claude in a browser while signed in.":c==="rate_limited"?"One moment, then try again.":"Couldn't make the tickets. Try again.")}
+  finally{if(btn.isConnected){btn.disabled=false;btn.textContent=old}}}
+const toSp=t=>{const el=$("#spmsg");if(el)el.textContent=t};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-spdf],[data-spdfall],[data-gpdf]");if(!t)return;
+  if(t.dataset.spdf){const[c,seat]=t.dataset.spdf.split("|"),b=load().find(x=>x.code===c),p=b&&b.pax.find(q=>q.seat===seat);printItems(p?[{b,p}]:[],t,v=>{renderStaff();toSp(v)},c+" "+seat);return}
+  if("spdfall" in t.dataset){const items=[];load().forEach(b=>b.pax.forEach(p=>{if(!p.printed&&p.st!=="boarded")items.push({b,p})}));printItems(items,t,v=>{renderStaff();toSp(v)},"desk");return}
+  if("gpdf" in t.dataset){const f=gFlight(gkey),m=manifest(f),items=gtray.map(k=>m.find(x=>x.b.code+"|"+x.p.seat===k)).filter(Boolean).map(x=>({b:x.b,p:x.p}));printItems(items,t,v=>{glogAdd("in",esc(v));gRefresh()},f.no.replace(" ","")+" gate");return}});
+
+const route=()=>{if(location.hash==="#scanner"){openScanner();return}if(location.hash==="#gate"){stab="gate";openStaff()}else if(location.hash==="#staff")openStaff()};addEventListener("hashchange",route);route();
+$("#snd").addEventListener("click",()=>{snd.on=!snd.on;try{localStorage.setItem("infinity-sound",snd.on?"on":"off")}catch{}const b=$("#snd");b.setAttribute("aria-pressed",snd.on);b.setAttribute("aria-label",snd.on?"Sound on":"Sound off");if(snd.on)SFX.ding();else try{speechSynthesis.cancel()}catch{}});
+$("#snd").setAttribute("aria-pressed",snd.on);
+
+trips();
+function start(d){if(d&&d.S&&d.S.step!=null){S=d.S;if(S.q)fillForm(S.q)}render()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
